@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       iWorks.ie Security Audit
- * Plugin URI:        https://www.iworks.ie
+ * Plugin URI:        https://iworks.ie/wp-tools/security-audit/
  * Description:       A read-only security audit: finds exposed backups and config files, risky settings and abandoned plugins, then explains each fix in plain English. Not a firewall, so no background load.
  * Version:           1.2.19
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
- * Author URI:        https://www.iworks.ie
+ * Author URI:        https://iworks.ie/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       iworksie-security-audit
