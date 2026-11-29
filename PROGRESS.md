@@ -19,3 +19,5 @@
 - Plural sweep: no new count-plus-noun strings needed. Included in suite collision + all-together live check.
 - Lint/analyse/unit/integration/build/Plugin Check re-run; zip refreshed in ~/Downloads.
 
+## 2026-11-29 version 1.2.18
+- [x] Bumped Version header, constant, Stable tag, pot, changelog to 1.2.18
