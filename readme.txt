@@ -120,3 +120,5 @@ Yes. On multisite only super admins can run the audit.
 
 = 1.2.19 =
 First release.
+
+More free plugins and help from iWorks: https://iworks.ie/wp-tools/

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T14:08:53+00:00\n"
+"POT-Creation-Date: 2026-11-29T16:13:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworksie-security-audit\n"
@@ -80,7 +80,7 @@ msgid "Run your first security audit"
 msgstr ""
 
 #: src/Admin/Screens.php:88
-#: src/Plugin.php:146
+#: src/Plugin.php:148
 msgid "Run audit"
 msgstr ""
 
@@ -870,8 +870,8 @@ msgid "PHP %s is fully supported."
 msgstr ""
 
 #: src/Plugin.php:88
-#: src/Plugin.php:105
-#: src/Plugin.php:106
+#: src/Plugin.php:107
+#: src/Plugin.php:108
 msgid "Security Audit"
 msgstr ""
 
@@ -883,12 +883,16 @@ msgstr ""
 msgid "An audit, not a firewall: runs only when you ask and never changes your site."
 msgstr ""
 
+#: src/Plugin.php:97
+msgid "Want these weak spots closed for you? iWorks can fix them and keep them fixed on a yearly plan →"
+msgstr ""
+
 #. translators: 1: current check number, 2: total checks
-#: src/Plugin.php:144
+#: src/Plugin.php:146
 msgid "Checking {current} of {total}…"
 msgstr ""
 
-#: src/Plugin.php:145
+#: src/Plugin.php:147
 msgid "This check could not run. Try again."
 msgstr ""
 
