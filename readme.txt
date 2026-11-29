@@ -4,7 +4,7 @@ Tags: security, audit, hardening, backup, vulnerability
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.18
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,12 +111,12 @@ Yes. On multisite only super admins can run the audit.
 
 == Changelog ==
 
-= 1.2.18 =
+= 1.2.19 =
 
-* Version set to 1.2.18 for wordpress.org submission.
+* Version set to 1.2.19 for wordpress.org submission.
 * First release: 22 read-only checks, report, optional weekly email, WP-CLI command.
 
 == Upgrade Notice ==
 
-= 1.2.18 =
+= 1.2.19 =
 First release.
