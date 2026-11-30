@@ -82,17 +82,17 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file' => IWIESA_FILE,
-				'slug'        => 'iworksie-security-audit',
-				'prefix'      => 'iwiesa',
-				'name'        => __( 'Security Audit', 'iworksie-security-audit' ),
-				'version'     => IWIESA_VERSION,
-				'text_domain' => 'iworksie-security-audit',
-				'capability'  => $cap,
-				'wporg_url'   => 'https://wordpress.org/plugins/iworksie-security-audit/',
-				'description' => __( 'Finds exposed backups and config files, risky settings and abandoned plugins, with plain-English fixes.', 'iworksie-security-audit' ),
-				'icon'        => 'dashicons-shield',
-				'tagline'     => __( 'An audit, not a firewall: runs only when you ask and never changes your site.', 'iworksie-security-audit' ),
+				'plugin_file'   => IWIESA_FILE,
+				'slug'          => 'iworksie-security-audit',
+				'prefix'        => 'iwiesa',
+				'name'          => __( 'Security Audit', 'iworksie-security-audit' ),
+				'version'       => IWIESA_VERSION,
+				'text_domain'   => 'iworksie-security-audit',
+				'capability'    => $cap,
+				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-security-audit/',
+				'description'   => __( 'Finds exposed backups and config files, risky settings and abandoned plugins, with plain-English fixes.', 'iworksie-security-audit' ),
+				'icon'          => 'dashicons-shield',
+				'tagline'       => __( 'An audit, not a firewall: runs only when you ask and never changes your site.', 'iworksie-security-audit' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/security-audit/',
 				'service_line'  => __( 'Want these weak spots closed for you? iWorks can fix them and keep them fixed on a yearly plan →', 'iworksie-security-audit' ),
 			)
