@@ -2,13 +2,13 @@
 /**
  * Administrator accounts with guessable usernames.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Access;
+namespace Cokama\SecurityAudit\Checks\Access;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * "admin", "administrator", the site name, etc.
@@ -24,7 +24,7 @@ final class AdminUsernameCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Administrator usernames', 'iworksie-security-audit' );
+		return __( 'Administrator usernames', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -49,8 +49,8 @@ final class AdminUsernameCheck extends BaseCheck {
 		$risky = self::guessable( $logins, $host );
 		$count = count( $logins );
 
-		$why     = __( 'Bots try thousands of passwords against usernames like "admin" every day. A guessable username means they only have to find the password.', 'iworksie-security-audit' );
-		$actions = array( $this->action( __( 'View administrators', 'iworksie-security-audit' ), 'users.php?role=administrator' ) );
+		$why     = __( 'Bots try thousands of passwords against usernames like "admin" every day. A guessable username means they only have to find the password.', 'cokama-security-audit' );
+		$actions = array( $this->action( __( 'View administrators', 'cokama-security-audit' ), 'users.php?role=administrator' ) );
 		$data    = array( 'administrators' => $count );
 
 		if ( ! empty( $risky ) ) {
@@ -58,18 +58,18 @@ final class AdminUsernameCheck extends BaseCheck {
 			foreach ( $risky as $login ) {
 				$data['matches'][] = array(
 					'relative' => $login,
-					'kind'     => __( 'Administrator', 'iworksie-security-audit' ),
+					'kind'     => __( 'Administrator', 'cokama-security-audit' ),
 				);
 			}
 			return $this->result(
 				'recommended',
 				sprintf(
 					/* translators: %d: number of accounts */
-					_n( '%d administrator has a username that is easy to guess.', '%d administrators have usernames that are easy to guess.', count( $risky ), 'iworksie-security-audit' ),
+					_n( '%d administrator has a username that is easy to guess.', '%d administrators have usernames that are easy to guess.', count( $risky ), 'cokama-security-audit' ),
 					count( $risky )
 				),
 				$why,
-				__( 'Create a new administrator with a less obvious username and a strong password, log in as it, then delete the old account and choose "Attribute all content to" the new one. Usernames cannot be changed directly.', 'iworksie-security-audit' ),
+				__( 'Create a new administrator with a less obvious username and a strong password, log in as it, then delete the old account and choose "Attribute all content to" the new one. Usernames cannot be changed directly.', 'cokama-security-audit' ),
 				$data,
 				$actions
 			);
@@ -77,7 +77,7 @@ final class AdminUsernameCheck extends BaseCheck {
 
 		$text = sprintf(
 			/* translators: %d: number of administrators */
-			_n( 'No guessable administrator usernames. This site has %d administrator.', 'No guessable administrator usernames. This site has %d administrators.', $count, 'iworksie-security-audit' ),
+			_n( 'No guessable administrator usernames. This site has %d administrator.', 'No guessable administrator usernames. This site has %d administrators.', $count, 'cokama-security-audit' ),
 			$count
 		);
 		if ( $count > 5 ) {
@@ -85,7 +85,7 @@ final class AdminUsernameCheck extends BaseCheck {
 				'info',
 				$text,
 				$why,
-				__( 'Every administrator is a way in. Check that each one still needs full access, and lower the others to Editor.', 'iworksie-security-audit' ),
+				__( 'Every administrator is a way in. Check that each one still needs full access, and lower the others to Editor.', 'cokama-security-audit' ),
 				$data,
 				$actions
 			);

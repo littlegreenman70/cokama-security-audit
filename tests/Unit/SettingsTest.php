@@ -2,18 +2,18 @@
 /**
  * Settings sanitising.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Unit;
+namespace Cokama\SecurityAudit\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\SecurityAudit\Support\Settings;
+use Cokama\SecurityAudit\Support\Settings;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityAudit\Support\Settings
+ * @covers \Cokama\SecurityAudit\Support\Settings
  */
 final class SettingsTest extends TestCase {
 

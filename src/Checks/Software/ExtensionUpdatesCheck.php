@@ -2,13 +2,13 @@
 /**
  * Plugin and theme updates waiting.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Software;
+namespace Cokama\SecurityAudit\Checks\Software;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Reads update_plugins / update_themes site transients.
@@ -22,7 +22,7 @@ final class ExtensionUpdatesCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Plugin and theme updates', 'iworksie-security-audit' );
+		return __( 'Plugin and theme updates', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -32,17 +32,17 @@ final class ExtensionUpdatesCheck extends BaseCheck {
 
 	/** @return Result */
 	public function run() {
-		$why     = __( 'Most hacked WordPress sites are broken into through a plugin with a known, already-fixed hole. Updates are how the fix reaches you.', 'iworksie-security-audit' );
-		$actions = array( $this->action( __( 'Open Updates', 'iworksie-security-audit' ), 'update-core.php' ) );
+		$why     = __( 'Most hacked WordPress sites are broken into through a plugin with a known, already-fixed hole. Updates are how the fix reaches you.', 'cokama-security-audit' );
+		$actions = array( $this->action( __( 'Open Updates', 'cokama-security-audit' ), 'update-core.php' ) );
 
 		$plugins = get_site_transient( 'update_plugins' );
 		$themes  = get_site_transient( 'update_themes' );
 		if ( ! is_object( $plugins ) && ! is_object( $themes ) ) {
 			return $this->result(
 				'info',
-				__( 'WordPress has not checked for plugin and theme updates recently.', 'iworksie-security-audit' ),
+				__( 'WordPress has not checked for plugin and theme updates recently.', 'cokama-security-audit' ),
 				$why,
-				__( 'Open Dashboard > Updates and click "Check again".', 'iworksie-security-audit' ),
+				__( 'Open Dashboard > Updates and click "Check again".', 'cokama-security-audit' ),
 				array(),
 				$actions
 			);
@@ -60,7 +60,7 @@ final class ExtensionUpdatesCheck extends BaseCheck {
 				$installed = isset( $all[ $file ]['Version'] ) ? (string) $all[ $file ]['Version'] : '';
 				$matches[] = array(
 					'relative' => $name . ( '' !== $installed ? ' ' . $installed : '' ) . ( isset( $offer['new_version'] ) ? ' → ' . (string) $offer['new_version'] : '' ),
-					'kind'     => __( 'Plugin', 'iworksie-security-audit' ),
+					'kind'     => __( 'Plugin', 'cokama-security-audit' ),
 				);
 			}
 		}
@@ -71,23 +71,23 @@ final class ExtensionUpdatesCheck extends BaseCheck {
 				$name      = $theme->exists() ? (string) $theme->get( 'Name' ) . ' ' . (string) $theme->get( 'Version' ) : (string) $stylesheet;
 				$matches[] = array(
 					'relative' => $name . ( isset( $offer['new_version'] ) ? ' → ' . (string) $offer['new_version'] : '' ),
-					'kind'     => __( 'Theme', 'iworksie-security-audit' ),
+					'kind'     => __( 'Theme', 'cokama-security-audit' ),
 				);
 			}
 		}
 
 		if ( empty( $matches ) ) {
-			return $this->result( 'good', __( 'All plugins and themes are up to date.', 'iworksie-security-audit' ), $why, $this->no_action() );
+			return $this->result( 'good', __( 'All plugins and themes are up to date.', 'cokama-security-audit' ), $why, $this->no_action() );
 		}
 		return $this->result(
 			count( $matches ) >= 5 ? 'critical' : 'recommended',
 			sprintf(
 				/* translators: %d: number of updates */
-				_n( '%d plugin or theme update is waiting.', '%d plugin and theme updates are waiting.', count( $matches ), 'iworksie-security-audit' ),
+				_n( '%d plugin or theme update is waiting.', '%d plugin and theme updates are waiting.', count( $matches ), 'cokama-security-audit' ),
 				count( $matches )
 			),
 			$why,
-			__( 'Take a backup, then update from Dashboard > Updates. Consider switching on auto-updates (Plugins screen, "Enable auto-updates") for plugins you trust.', 'iworksie-security-audit' ),
+			__( 'Take a backup, then update from Dashboard > Updates. Consider switching on auto-updates (Plugins screen, "Enable auto-updates") for plugins you trust.', 'cokama-security-audit' ),
 			array( 'matches' => $matches ),
 			$actions
 		);

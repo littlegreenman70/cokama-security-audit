@@ -2,13 +2,13 @@
 /**
  * WordPress core version.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Software;
+namespace Cokama\SecurityAudit\Checks\Software;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Reads WordPress's own update data (no extra requests).
@@ -22,7 +22,7 @@ final class CoreUpdatesCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'WordPress version', 'iworksie-security-audit' );
+		return __( 'WordPress version', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -34,19 +34,19 @@ final class CoreUpdatesCheck extends BaseCheck {
 	public function run() {
 		$current   = (string) get_bloginfo( 'version' );
 		$transient = get_site_transient( 'update_core' );
-		$why       = __( 'Each WordPress release fixes security problems that are then made public. Sites that stay behind are the easiest targets.', 'iworksie-security-audit' );
-		$actions   = array( $this->action( __( 'Open Updates', 'iworksie-security-audit' ), 'update-core.php' ) );
+		$why       = __( 'Each WordPress release fixes security problems that are then made public. Sites that stay behind are the easiest targets.', 'cokama-security-audit' );
+		$actions   = array( $this->action( __( 'Open Updates', 'cokama-security-audit' ), 'update-core.php' ) );
 
 		if ( ! is_object( $transient ) || empty( $transient->updates ) || ! is_array( $transient->updates ) ) {
 			return $this->result(
 				'info',
 				sprintf(
 					/* translators: %s: version */
-					__( 'WordPress %s. WordPress has not checked for updates recently, so we cannot tell whether a newer version exists.', 'iworksie-security-audit' ),
+					__( 'WordPress %s. WordPress has not checked for updates recently, so we cannot tell whether a newer version exists.', 'cokama-security-audit' ),
 					$current
 				),
 				$why,
-				__( 'Open Dashboard > Updates and click "Check again".', 'iworksie-security-audit' ),
+				__( 'Open Dashboard > Updates and click "Check again".', 'cokama-security-audit' ),
 				array( 'version' => $current ),
 				$actions
 			);
@@ -58,12 +58,12 @@ final class CoreUpdatesCheck extends BaseCheck {
 				self::same_branch( $current, $latest ) ? 'critical' : 'recommended',
 				sprintf(
 					/* translators: 1: installed version, 2: available version */
-					__( 'WordPress %1$s is installed; %2$s is available.', 'iworksie-security-audit' ),
+					__( 'WordPress %1$s is installed; %2$s is available.', 'cokama-security-audit' ),
 					$current,
 					$latest
 				),
 				$why,
-				__( 'Take a backup, then update from Dashboard > Updates. Minor updates (the third number) are security fixes and rarely break anything.', 'iworksie-security-audit' ),
+				__( 'Take a backup, then update from Dashboard > Updates. Minor updates (the third number) are security fixes and rarely break anything.', 'cokama-security-audit' ),
 				array(
 					'version' => $current,
 					'latest'  => $latest,
@@ -75,7 +75,7 @@ final class CoreUpdatesCheck extends BaseCheck {
 			'good',
 			sprintf(
 				/* translators: %s: version */
-				__( 'WordPress %s is the latest version.', 'iworksie-security-audit' ),
+				__( 'WordPress %s is the latest version.', 'cokama-security-audit' ),
 				$current
 			),
 			$why,

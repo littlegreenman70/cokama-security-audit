@@ -2,10 +2,10 @@
 /**
  * AJAX guards and server-side result storage.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Integration;
+namespace Cokama\SecurityAudit\Tests\Integration;
 
 use WP_Ajax_UnitTestCase;
 
@@ -22,7 +22,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 		$_POST['nonce']    = 'bad';
 		$_POST['check_id'] = 'file_editor';
 		try {
-			$this->_handleAjax( 'iwiesa_run_check' );
+			$this->_handleAjax( 'cokama_sa_run_check' );
 			$this->fail( 'Expected ajax die for bad nonce' );
 		} catch ( \WPAjaxDieStopException $e ) {
 			$this->assertSame( '-1', $e->getMessage() );
@@ -34,10 +34,10 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 	 */
 	public function test_run_check_rejects_subscriber() {
 		$this->_setRole( 'subscriber' );
-		$_POST['nonce']    = wp_create_nonce( 'iwiesa_checks' );
+		$_POST['nonce']    = wp_create_nonce( 'cokama_sa_checks' );
 		$_POST['check_id'] = 'file_editor';
 		try {
-			$this->_handleAjax( 'iwiesa_run_check' );
+			$this->_handleAjax( 'cokama_sa_run_check' );
 		} catch ( \WPAjaxDieContinueException $e ) {
 			unset( $e );
 		} catch ( \WPAjaxDieStopException $e ) {
@@ -45,7 +45,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 		}
 		$response = json_decode( (string) $this->_last_response, true );
 		$this->assertFalse( is_array( $response ) && ! empty( $response['success'] ) );
-		$this->assertFalse( get_option( 'iwiesa_results', false ) );
+		$this->assertFalse( get_option( 'cokama_sa_results', false ) );
 	}
 
 	/**
@@ -56,10 +56,10 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 		if ( is_multisite() ) {
 			grant_super_admin( get_current_user_id() );
 		}
-		$_POST['nonce']    = wp_create_nonce( 'iwiesa_checks' );
+		$_POST['nonce']    = wp_create_nonce( 'cokama_sa_checks' );
 		$_POST['check_id'] = 'file_editor';
 		try {
-			$this->_handleAjax( 'iwiesa_run_check' );
+			$this->_handleAjax( 'cokama_sa_run_check' );
 		} catch ( \WPAjaxDieContinueException $e ) {
 			unset( $e );
 		}
@@ -67,7 +67,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 		$this->assertTrue( $response['success'] );
 		$this->assertContains( $response['data']['status'], array( 'good', 'recommended' ) );
 
-		$stored = get_option( 'iwiesa_results' );
+		$stored = get_option( 'cokama_sa_results' );
 		$this->assertIsArray( $stored );
 		$this->assertArrayHasKey( 'file_editor', $stored['results'] );
 	}

@@ -2,10 +2,10 @@
 /**
  * Find sensitive files on disk and prove whether the public can download them.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Two steps, so the audit never guesses:

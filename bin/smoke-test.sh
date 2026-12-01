@@ -6,7 +6,7 @@
 #   bin/smoke-test.sh <wordpress-docker-image> <built-plugin-dir> [wp-core-dir] [extra-plugin-dir ...]
 #
 # Example:
-#   bin/smoke-test.sh wordpress:php7.4-apache build/iworksie-security-audit ~/wp/6.5.15
+#   bin/smoke-test.sh wordpress:php7.4-apache build/cokama-security-audit ~/wp/6.5.15
 #
 # - <wordpress-docker-image>  any official wordpress:*-apache image (picks the PHP version)
 # - [wp-core-dir]             optional WordPress release to install instead of the image's own
@@ -28,7 +28,7 @@ shift 3 2>/dev/null || shift $#
 EXTRA=("$@")
 WPCLI_PHAR="${WPCLI_PHAR:-$(dirname "$0")/wp-cli.phar}"
 
-NAME="iwiesa-smoke-$$"
+NAME="cokama-sa-smoke-$$"
 NET="${NAME}-net"
 DB="${NAME}-db"
 WP="${NAME}-wp"
@@ -83,13 +83,13 @@ wp core install --url=http://localhost --title=Smoke --admin_user=smokeadmin --a
 WPV="$(wp core version)"
 echo "   WordPress $WPV, PHP $PHPV"
 
-docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-security-audit"
+docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/cokama-security-audit"
 for extra in "${EXTRA[@]}"; do
 	docker cp "$extra" "$WP:/var/www/html/wp-content/plugins/$(basename "$extra")"
 done
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
-if wp plugin activate iworksie-security-audit >/dev/null; then pass "activates"; else fail "activate"; fi
+if wp plugin activate cokama-security-audit >/dev/null; then pass "activates"; else fail "activate"; fi
 for extra in "${EXTRA[@]}"; do
 	if wp plugin activate "$(basename "$extra")" >/dev/null; then pass "activates alongside $(basename "$extra")"; else fail "activate $(basename "$extra")"; fi
 done
@@ -103,10 +103,10 @@ docker exec -u www-data "$WP" sh -c '
 	printf "[01-Jan-2026 10:00:00 UTC] PHP Warning: test\n" > wp-content/debug.log'
 
 # --- CLI audit.
-if wp iworksie-security audit --format=json > "$WORK/audit.json" 2>"$WORK/audit.err"; then
-	pass "wp iworksie-security audit"
+if wp cokama-security audit --format=json > "$WORK/audit.json" 2>"$WORK/audit.err"; then
+	pass "wp cokama-security audit"
 else
-	fail "wp iworksie-security audit: $(cat "$WORK/audit.err")"
+	fail "wp cokama-security audit: $(cat "$WORK/audit.err")"
 fi
 php -r '
 	$rows = json_decode( file_get_contents( $argv[1] ), true );
@@ -140,10 +140,10 @@ page() {
 		fail "$url (HTTP $code, expected text: $expect)"
 	fi
 }
-page "http://localhost/wp-admin/admin.php?page=iworksie-security-audit" "$WORK/audit.html" "Run audit again"
-page "http://localhost/wp-admin/admin.php?page=iworksie-security-audit&tab=report" "$WORK/report.html" "Security Audit report"
-page "http://localhost/wp-admin/admin.php?page=iworksie-security-audit&tab=settings" "$WORK/settings.html" "Weekly audit email"
-page "http://localhost/wp-admin/admin.php?page=iworks-tools" "$WORK/overview.html" "Security Audit"
+page "http://localhost/wp-admin/admin.php?page=cokama-security-audit" "$WORK/audit.html" "Run audit again"
+page "http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=report" "$WORK/report.html" "Security Audit report"
+page "http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=settings" "$WORK/settings.html" "Weekly audit email"
+page "http://localhost/wp-admin/admin.php?page=cokama-tools" "$WORK/overview.html" "Security Audit"
 
 NONCE="$(grep -o '"checksNonce":"[a-z0-9]*"' "$WORK/audit.html" | head -1 | cut -d'"' -f4)"
 IDS="$(php -r 'if ( preg_match( "/var iwtCore = (\{.*?\});/s", file_get_contents( $argv[1] ), $m ) ) { $j = json_decode( $m[1], true ); foreach ( $j["checks"] as $c ) { echo $c["id"], "\n"; } }' "$WORK/audit.html")"
@@ -152,28 +152,28 @@ if [ -z "$NONCE" ] || [ -z "$IDS" ]; then
 else
 	AJAX_FAILS=0
 	for id in $IDS; do
-		body="$("${C[@]}" -d "action=iwiesa_run_check&nonce=$NONCE&check_id=$id" http://localhost/wp-admin/admin-ajax.php)"
+		body="$("${C[@]}" -d "action=cokama_sa_run_check&nonce=$NONCE&check_id=$id" http://localhost/wp-admin/admin-ajax.php)"
 		if ! echo "$body" | grep -q '"success":true'; then
 			AJAX_FAILS=$((AJAX_FAILS + 1))
 			echo "        AJAX $id: $body"
 		fi
 	done
 	if [ "$AJAX_FAILS" = "0" ]; then pass "every check runs over AJAX ($(echo "$IDS" | wc -l) checks)"; else fail "$AJAX_FAILS AJAX checks failed"; fi
-	if "${C[@]}" -d "action=iwiesa_finish_audit&nonce=$NONCE" http://localhost/wp-admin/admin-ajax.php | grep -q '"success":true'; then pass "finish audit"; else fail "finish audit"; fi
-	if "${C[@]}" -d "action=iwiesa_run_check&nonce=bad&check_id=https" http://localhost/wp-admin/admin-ajax.php | grep -q '"success":true'; then fail "bad nonce accepted"; else pass "bad nonce rejected"; fi
+	if "${C[@]}" -d "action=cokama_sa_finish_audit&nonce=$NONCE" http://localhost/wp-admin/admin-ajax.php | grep -q '"success":true'; then pass "finish audit"; else fail "finish audit"; fi
+	if "${C[@]}" -d "action=cokama_sa_run_check&nonce=bad&check_id=https" http://localhost/wp-admin/admin-ajax.php | grep -q '"success":true'; then fail "bad nonce accepted"; else pass "bad nonce rejected"; fi
 fi
 
 SNONCE="$(grep -o 'name="_wpnonce" value="[a-z0-9]*"' "$WORK/settings.html" | head -1 | cut -d'"' -f4)"
-"${C[@]}" -o /dev/null -d "action=iwiesa_save_settings&_wpnonce=$SNONCE&_wp_http_referer=%2Fwp-admin%2F&iwiesa_weekly_email=1&iwiesa_only_issues=1&iwiesa_email=ops%40example.com" http://localhost/wp-admin/admin-post.php
-if wp cron event list --fields=hook --format=csv | grep -q iwiesa_weekly_audit; then pass "weekly email schedules cron"; else fail "weekly cron not scheduled"; fi
-if [ "$(wp option get iwiesa_settings --format=json | php -r '$s=json_decode(stream_get_contents(STDIN),true); echo $s["email"];')" = "ops@example.com" ]; then pass "settings saved"; else fail "settings not saved"; fi
+"${C[@]}" -o /dev/null -d "action=cokama_sa_save_settings&_wpnonce=$SNONCE&_wp_http_referer=%2Fwp-admin%2F&cokama_sa_weekly_email=1&cokama_sa_only_issues=1&cokama_sa_email=ops%40example.com" http://localhost/wp-admin/admin-post.php
+if wp cron event list --fields=hook --format=csv | grep -q cokama_sa_weekly_audit; then pass "weekly email schedules cron"; else fail "weekly cron not scheduled"; fi
+if [ "$(wp option get cokama_sa_settings --format=json | php -r '$s=json_decode(stream_get_contents(STDIN),true); echo $s["email"];')" = "ops@example.com" ]; then pass "settings saved"; else fail "settings not saved"; fi
 
 # Run the weekly job once (mail just goes to the container's sendmail stub).
-if wp cron event run iwiesa_weekly_audit >/dev/null 2>&1; then pass "weekly job runs"; else fail "weekly job"; fi
+if wp cron event run cokama_sa_weekly_audit >/dev/null 2>&1; then pass "weekly job runs"; else fail "weekly job"; fi
 
 # --- PHP notices from our code?
 docker exec "$WP" sh -c 'cat /tmp/wp-debug.log 2>/dev/null || true' > "$WORK/debug.log"
-if grep -E 'iworksie-security-audit|iwiesa' "$WORK/debug.log" > "$WORK/ours.log"; then
+if grep -E 'cokama-security-audit|cokama_sa' "$WORK/debug.log" > "$WORK/ours.log"; then
 	fail "PHP notices from this plugin:"
 	head -20 "$WORK/ours.log"
 else
@@ -186,10 +186,10 @@ if [ "${SMOKE_KEEP:-}" = "1" ]; then
 fi
 
 # --- Uninstall leaves nothing.
-wp plugin deactivate iworksie-security-audit >/dev/null
-if wp cron event list --fields=hook --format=csv | grep -q iwiesa_weekly_audit; then fail "cron left after deactivate"; else pass "deactivate clears cron"; fi
-wp plugin uninstall iworksie-security-audit >/dev/null
-LEFT="$(wp option list --search='iwiesa*' --format=count) $(wp option list --search='_transient_iwiesa*' --format=count)"
+wp plugin deactivate cokama-security-audit >/dev/null
+if wp cron event list --fields=hook --format=csv | grep -q cokama_sa_weekly_audit; then fail "cron left after deactivate"; else pass "deactivate clears cron"; fi
+wp plugin uninstall cokama-security-audit >/dev/null
+LEFT="$(wp option list --search='cokama_sa*' --format=count) $(wp option list --search='_transient_cokama_sa*' --format=count)"
 if [ "$LEFT" = "0 0" ]; then pass "uninstall removes all options"; else fail "options left after uninstall: $LEFT"; fi
 
 echo "   Result: $FAILS failure(s)"

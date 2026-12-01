@@ -2,20 +2,20 @@
 /**
  * Optional weekly audit with one summary email (off by default).
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
-use IWorksIE\SecurityAudit\Plugin;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Plugin;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * WP-Cron job.
  */
 final class WeeklyEmail {
 
-	const HOOK = 'iwiesa_weekly_audit';
+	const HOOK = 'cokama_sa_weekly_audit';
 
 	/**
 	 * Schedule or clear the weekly event.
@@ -84,7 +84,7 @@ final class WeeklyEmail {
 		$lines   = array();
 		$lines[] = sprintf(
 			/* translators: 1: critical count, 2: recommended count, 3: good count */
-			__( 'Weekly security audit: %1$d critical, %2$d recommended, %3$d good.', 'iworksie-security-audit' ),
+			__( 'Weekly security audit: %1$d critical, %2$d recommended, %3$d good.', 'cokama-security-audit' ),
 			count( $counts['critical'] ),
 			count( $counts['recommended'] ),
 			count( $counts['good'] )
@@ -94,33 +94,33 @@ final class WeeklyEmail {
 			if ( empty( $counts[ $status ] ) ) {
 				continue;
 			}
-			$heading = 'critical' === $status ? __( 'Critical', 'iworksie-security-audit' ) : __( 'Recommended', 'iworksie-security-audit' );
+			$heading = 'critical' === $status ? __( 'Critical', 'cokama-security-audit' ) : __( 'Recommended', 'cokama-security-audit' );
 			$block   = $heading . "\n" . '- ' . implode( "\n- ", $counts[ $status ] ) . "\n";
 			$issues .= $block;
 			$lines[] = $block;
 		}
 		if ( '' === $issues ) {
-			$lines[] = __( 'Nothing needs your attention this week.', 'iworksie-security-audit' );
+			$lines[] = __( 'Nothing needs your attention this week.', 'cokama-security-audit' );
 			$lines[] = '';
 		}
 		$lines[] = sprintf(
 			/* translators: %s: admin URL */
-			__( 'Full details and fixes: %s', 'iworksie-security-audit' ),
-			admin_url( 'admin.php?page=iworksie-security-audit' )
+			__( 'Full details and fixes: %s', 'cokama-security-audit' ),
+			admin_url( 'admin.php?page=cokama-security-audit' )
 		);
 		$lines[] = '';
-		$lines[] = __( 'You get this email because the weekly audit is switched on in iWorks Tools > Security Audit > Settings.', 'iworksie-security-audit' );
-		$lines[] = __( 'Need a hand fixing these? iWorks builds and looks after WordPress sites: https://www.iworks.ie', 'iworksie-security-audit' );
+		$lines[] = __( 'You get this email because the weekly audit is switched on in Cokama Tools > Security Audit > Settings.', 'cokama-security-audit' );
+		$lines[] = __( 'Need a hand fixing these? iWorks builds and looks after WordPress sites: https://www.iworks.ie', 'cokama-security-audit' );
 
 		$subject = '' === $issues
 			? sprintf(
 				/* translators: %s: site name */
-				__( '[%s] Weekly security audit: all clear', 'iworksie-security-audit' ),
+				__( '[%s] Weekly security audit: all clear', 'cokama-security-audit' ),
 				$site
 			)
 			: sprintf(
 				/* translators: 1: site name, 2: number of issues */
-				__( '[%1$s] Weekly security audit: %2$d to look at', 'iworksie-security-audit' ),
+				__( '[%1$s] Weekly security audit: %2$d to look at', 'cokama-security-audit' ),
 				$site,
 				count( $counts['critical'] ) + count( $counts['recommended'] )
 			);

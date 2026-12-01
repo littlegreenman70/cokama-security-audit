@@ -1,6 +1,6 @@
-# iWorks.ie Security Audit
+# Cokama Security Audit
 
-Free, read-only WordPress security audit for [wordpress.org](https://wordpress.org/plugins/iworksie-security-audit/). An audit, not a firewall: it runs only when you click, proves exposures with a real logged-out request, and explains every fix in plain English. Built on [`iworks-tools-core`](https://github.com/littlegreenman70/iworks-tools-core).
+Free, read-only WordPress security audit for [wordpress.org](https://wordpress.org/plugins/cokama-security-audit/). An audit, not a firewall: it runs only when you click, proves exposures with a real logged-out request, and explains every fix in plain English. Built on [`cokama-tools-core`](https://github.com/littlegreenman70/cokama-tools-core).
 
 ## Requirements
 
@@ -41,30 +41,30 @@ Exposure checks first list candidate files on disk (one level deep in the home, 
 
 ```bash
 composer install
-ln -sfn "$(pwd)" /opt/homebrew/var/www/www.iworks.new/wp-content/plugins/iworksie-security-audit
-wp plugin activate iworksie-security-audit --path=/opt/homebrew/var/www/www.iworks.new
+ln -sfn "$(pwd)" /opt/homebrew/var/www/www.iworks.new/wp-content/plugins/cokama-security-audit
+wp plugin activate cokama-security-audit --path=/opt/homebrew/var/www/www.iworks.new
 ```
 
-Core is resolved from `../iworks-tools-core` in development and from the public GitHub repo in CI.
+Core is resolved from `../cokama-tools-core` in development and from the public GitHub repo in CI.
 
 ```bash
 composer lint                 # PHPCS: WordPress standard + PHPCompatibilityWP 7.4-
 composer analyse              # PHPStan level 6
 composer test:unit
-bin/install-wp-tests.sh iworks_tests_sa root '' 127.0.0.1 latest
+bin/install-wp-tests.sh cokama_tests_sa root '' 127.0.0.1 latest
 composer test:integration
-composer build                # build/iworksie-security-audit(.zip)
+composer build                # build/cokama-security-audit(.zip)
 
 # Real WordPress + PHP in Docker against the built plugin:
 curl -sSL -o bin/wp-cli.phar https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
-bin/smoke-test.sh wordpress:php7.4-apache build/iworksie-security-audit /path/to/wordpress-6.5
+bin/smoke-test.sh wordpress:php7.4-apache build/cokama-security-audit /path/to/wordpress-6.5
 ```
 
 ## WP-CLI
 
 ```bash
-wp iworksie-security audit
-wp iworksie-security audit --format=json
+wp cokama-security audit
+wp cokama-security audit --format=json
 ```
 
 ## License

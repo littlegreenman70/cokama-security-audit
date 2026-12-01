@@ -2,13 +2,13 @@
 /**
  * Automatic security updates for WordPress core.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Config;
+namespace Cokama\SecurityAudit\Checks\Config;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * AUTOMATIC_UPDATER_DISABLED / WP_AUTO_UPDATE_CORE.
@@ -22,7 +22,7 @@ final class AutoUpdatesCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Automatic security releases', 'iworksie-security-audit' );
+		return __( 'Automatic security releases', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -32,8 +32,8 @@ final class AutoUpdatesCheck extends BaseCheck {
 
 	/** @return Result */
 	public function run() {
-		$why = __( 'WordPress ships urgent security fixes as small automatic updates (for example 6.8.1 to 6.8.2). With them blocked, a known hole stays open until someone updates by hand.', 'iworksie-security-audit' );
-		$fix = __( 'Remove AUTOMATIC_UPDATER_DISABLED from wp-config.php, and set WP_AUTO_UPDATE_CORE to \'minor\' or true rather than false. If your host manages updates for you, you can ignore this.', 'iworksie-security-audit' );
+		$why = __( 'WordPress ships urgent security fixes as small automatic updates (for example 6.8.1 to 6.8.2). With them blocked, a known hole stays open until someone updates by hand.', 'cokama-security-audit' );
+		$fix = __( 'Remove AUTOMATIC_UPDATER_DISABLED from wp-config.php, and set WP_AUTO_UPDATE_CORE to \'minor\' or true rather than false. If your host manages updates for you, you can ignore this.', 'cokama-security-audit' );
 
 		$all_off   = ( defined( 'AUTOMATIC_UPDATER_DISABLED' ) && AUTOMATIC_UPDATER_DISABLED ) || ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS )
 			|| (bool) apply_filters( 'automatic_updater_disabled', false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- reading core's own setting.
@@ -43,11 +43,11 @@ final class AutoUpdatesCheck extends BaseCheck {
 		if ( $all_off || $core_off || ! $filter_on ) {
 			return $this->result(
 				'recommended',
-				__( 'Automatic security releases for WordPress are switched off.', 'iworksie-security-audit' ),
+				__( 'Automatic security releases for WordPress are switched off.', 'cokama-security-audit' ),
 				$why,
 				$fix
 			);
 		}
-		return $this->result( 'good', __( 'WordPress will install security releases automatically.', 'iworksie-security-audit' ), $why, $this->no_action() );
+		return $this->result( 'good', __( 'WordPress will install security releases automatically.', 'cokama-security-audit' ), $why, $this->no_action() );
 	}
 }

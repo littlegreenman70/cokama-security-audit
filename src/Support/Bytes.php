@@ -2,10 +2,10 @@
 /**
  * Byte and memory string helpers.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Parse and format byte sizes.
@@ -53,7 +53,7 @@ final class Bytes {
 	public static function format( $bytes ) {
 		$bytes = (int) $bytes;
 		if ( $bytes < 0 ) {
-			return __( 'unlimited', 'iworksie-security-audit' );
+			return __( 'unlimited', 'cokama-security-audit' );
 		}
 		$units    = array( 'B', 'KB', 'MB', 'GB', 'TB' );
 		$unit_max = count( $units ) - 1;

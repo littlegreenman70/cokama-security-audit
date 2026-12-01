@@ -2,15 +2,15 @@
 /**
  * Base for "can the public download this file?" checks.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Exposure;
+namespace Cokama\SecurityAudit\Checks\Exposure;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Support\Bytes;
-use IWorksIE\SecurityAudit\Support\FileExposure;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Support\Bytes;
+use Cokama\SecurityAudit\Support\FileExposure;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Finds files on disk, then requests each one like a visitor would.
@@ -63,28 +63,28 @@ abstract class AbstractExposureCheck extends BaseCheck {
 						'%d item below can be downloaded by anyone who knows its address. We requested it as a logged-out visitor and got the real content back.',
 						'%d items below can be downloaded by anyone who knows their address. We requested them as a logged-out visitor and got the real content back.',
 						count( $audit['exposed'] ),
-						'iworksie-security-audit'
+						'cokama-security-audit'
 					),
 					count( $audit['exposed'] )
 				),
 				$this->why(),
 				$this->fix(),
-				array( 'matches' => $this->matches( $audit['exposed'], __( 'Downloadable', 'iworksie-security-audit' ) ) )
+				array( 'matches' => $this->matches( $audit['exposed'], __( 'Downloadable', 'cokama-security-audit' ) ) )
 			);
 		}
 
 		if ( ! empty( $audit['blocked'] ) || ! empty( $audit['unconfirmed'] ) ) {
 			$matches     = array_merge(
-				$this->matches( $audit['blocked'], __( 'On the server, blocked from download', 'iworksie-security-audit' ) ),
-				$this->matches( $audit['unconfirmed'], __( 'On the server, could not test', 'iworksie-security-audit' ) )
+				$this->matches( $audit['blocked'], __( 'On the server, blocked from download', 'cokama-security-audit' ) ),
+				$this->matches( $audit['unconfirmed'], __( 'On the server, could not test', 'cokama-security-audit' ) )
 			);
-			$description = __( 'These files are on the server but could not be downloaded when we tried. They are safe for now, but a server change (new host, lost .htaccess rule) could expose them.', 'iworksie-security-audit' );
+			$description = __( 'These files are on the server but could not be downloaded when we tried. They are safe for now, but a server change (new host, lost .htaccess rule) could expose them.', 'cokama-security-audit' );
 			if ( ! empty( $audit['unconfirmed'] ) ) {
-				$description = __( 'These files are on the server. Some could not be tested because the site could not request its own pages, or the audit ran out of time.', 'iworksie-security-audit' );
+				$description = __( 'These files are on the server. Some could not be tested because the site could not request its own pages, or the audit ran out of time.', 'cokama-security-audit' );
 				if ( '' !== $audit['probe_error'] ) {
 					$description .= ' ' . sprintf(
 						/* translators: %s: error message */
-						__( 'Error: %s', 'iworksie-security-audit' ),
+						__( 'Error: %s', 'cokama-security-audit' ),
 						$audit['probe_error']
 					);
 				}
@@ -93,7 +93,7 @@ abstract class AbstractExposureCheck extends BaseCheck {
 				'recommended',
 				$description,
 				$this->why(),
-				__( 'Move these files out of the website folder (or delete them once you are sure they are not needed). Keep backups somewhere private, such as your computer or cloud storage.', 'iworksie-security-audit' ),
+				__( 'Move these files out of the website folder (or delete them once you are sure they are not needed). Keep backups somewhere private, such as your computer or cloud storage.', 'cokama-security-audit' ),
 				array( 'matches' => $matches )
 			);
 		}

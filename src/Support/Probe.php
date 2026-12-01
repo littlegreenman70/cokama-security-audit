@@ -2,10 +2,10 @@
 /**
  * Unauthenticated HTTP requests to this site, used to prove an exposure.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Makes small, read-only requests to the site's own URLs, the same way a
@@ -41,7 +41,7 @@ final class Probe {
 				'limit_response_size' => self::BODY_LIMIT,
 				'cookies'             => array(),
 				'sslverify'           => (bool) apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter, same as WordPress's own loopback requests.
-				'user-agent'          => 'iWorks.ie Security Audit/' . ( defined( 'IWIESA_VERSION' ) ? IWIESA_VERSION : '1' ) . '; ' . home_url( '/' ),
+				'user-agent'          => 'Cokama Security Audit/' . ( defined( 'COKAMA_SA_VERSION' ) ? COKAMA_SA_VERSION : '1' ) . '; ' . home_url( '/' ),
 				'headers'             => array(),
 			),
 			$extra

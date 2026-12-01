@@ -2,18 +2,18 @@
 /**
  * The plugin's own settings (weekly email). The only thing this plugin saves.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Option storage, sanitising and the admin-post save handler.
  */
 final class Settings {
 
-	const OPTION = 'iwiesa_settings';
-	const ACTION = 'iwiesa_save_settings';
+	const OPTION = 'cokama_sa_settings';
+	const ACTION = 'cokama_sa_save_settings';
 
 	/**
 	 * Capability required to save.
@@ -73,14 +73,14 @@ final class Settings {
 	 */
 	public static function handle_save() {
 		if ( ! current_user_can( self::$capability ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to change these settings.', 'iworksie-security-audit' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to change these settings.', 'cokama-security-audit' ), 403 );
 		}
 		check_admin_referer( self::ACTION );
 
 		$raw      = array(
-			'weekly_email' => isset( $_POST['iwiesa_weekly_email'] ),
-			'only_issues'  => isset( $_POST['iwiesa_only_issues'] ),
-			'email'        => isset( $_POST['iwiesa_email'] ) ? sanitize_email( wp_unslash( (string) $_POST['iwiesa_email'] ) ) : '',
+			'weekly_email' => isset( $_POST['cokama_sa_weekly_email'] ),
+			'only_issues'  => isset( $_POST['cokama_sa_only_issues'] ),
+			'email'        => isset( $_POST['cokama_sa_email'] ) ? sanitize_email( wp_unslash( (string) $_POST['cokama_sa_email'] ) ) : '',
 		);
 		$settings = self::sanitize( $raw );
 		update_option( self::OPTION, $settings, false );
@@ -89,7 +89,7 @@ final class Settings {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'    => 'iworksie-security-audit',
+					'page'    => 'cokama-security-audit',
 					'tab'     => 'settings',
 					'updated' => '1',
 				),

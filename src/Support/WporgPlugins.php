@@ -2,10 +2,10 @@
 /**
  * Look up installed plugins on WordPress.org (closed or abandoned?).
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Asks the public WordPress.org plugin directory API about each installed
@@ -14,7 +14,7 @@ namespace IWorksIE\SecurityAudit\Support;
  */
 final class WporgPlugins {
 
-	const CACHE_OPTION = 'iwiesa_wporg_cache';
+	const CACHE_OPTION = 'cokama_sa_wporg_cache';
 	const CACHE_TTL    = 3 * DAY_IN_SECONDS;
 	const TIME_BUDGET  = 15;
 	const API          = 'https://api.wordpress.org/plugins/info/1.2/';
@@ -132,7 +132,7 @@ final class WporgPlugins {
 			$url,
 			array(
 				'timeout'    => 6,
-				'user-agent' => 'WordPress/' . get_bloginfo( 'version' ) . '; iWorks.ie Security Audit',
+				'user-agent' => 'WordPress/' . get_bloginfo( 'version' ) . '; Cokama Security Audit',
 			)
 		);
 		if ( is_wp_error( $response ) ) {

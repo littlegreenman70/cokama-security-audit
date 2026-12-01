@@ -2,14 +2,14 @@
 /**
  * Usernames revealed to logged-out visitors.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Access;
+namespace Cokama\SecurityAudit\Checks\Access;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Support\Probe;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Support\Probe;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * REST users endpoint and ?author=N redirects.
@@ -23,7 +23,7 @@ final class UserEnumerationCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Usernames visible to visitors', 'iworksie-security-audit' );
+		return __( 'Usernames visible to visitors', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -33,7 +33,7 @@ final class UserEnumerationCheck extends BaseCheck {
 
 	/** @return Result */
 	public function run() {
-		$why = __( 'Bots collect usernames first, then try passwords against them. WordPress shows the login name of anyone who has published a post unless something hides it.', 'iworksie-security-audit' );
+		$why = __( 'Bots collect usernames first, then try passwords against them. WordPress shows the login name of anyone who has published a post unless something hides it.', 'cokama-security-audit' );
 
 		$found   = array();
 		$errors  = array();
@@ -43,7 +43,7 @@ final class UserEnumerationCheck extends BaseCheck {
 		if ( $rest['reachable'] ) {
 			++$checked;
 			foreach ( self::slugs_from_rest( $rest['code'], $rest['body'] ) as $slug ) {
-				$found[ $slug ] = __( 'REST API', 'iworksie-security-audit' );
+				$found[ $slug ] = __( 'REST API', 'cokama-security-audit' );
 			}
 		} else {
 			$errors[] = $rest['error'];
@@ -55,7 +55,7 @@ final class UserEnumerationCheck extends BaseCheck {
 			$location = isset( $author['headers']['location'] ) ? $author['headers']['location'] : '';
 			$slug     = self::slug_from_author_redirect( $author['code'], $location );
 			if ( '' !== $slug && ! isset( $found[ $slug ] ) ) {
-				$found[ $slug ] = __( 'Author archive link', 'iworksie-security-audit' );
+				$found[ $slug ] = __( 'Author archive link', 'cokama-security-audit' );
 			}
 		} else {
 			$errors[] = $author['error'];
@@ -66,11 +66,11 @@ final class UserEnumerationCheck extends BaseCheck {
 				'info',
 				sprintf(
 					/* translators: %s: error message */
-					__( 'Could not test: the site could not request its own pages (%s).', 'iworksie-security-audit' ),
+					__( 'Could not test: the site could not request its own pages (%s).', 'cokama-security-audit' ),
 					implode( '; ', array_unique( $errors ) )
 				),
 				$why,
-				__( 'In a private browser window, open /wp-json/wp/v2/users on your site. If you see usernames ("slug"), follow the advice below.', 'iworksie-security-audit' )
+				__( 'In a private browser window, open /wp-json/wp/v2/users on your site. If you see usernames ("slug"), follow the advice below.', 'cokama-security-audit' )
 			);
 		}
 
@@ -84,13 +84,13 @@ final class UserEnumerationCheck extends BaseCheck {
 			}
 			return $this->result(
 				'recommended',
-				__( 'Logged-out visitors can see usernames on this site.', 'iworksie-security-audit' ),
+				__( 'Logged-out visitors can see usernames on this site.', 'cokama-security-audit' ),
 				$why,
-				__( 'This is not a hole on its own, but it makes password guessing easier. Use strong passwords and two-factor login (see "Login protection"), and make sure each user\'s "Display name publicly as" is not their username. Many security plugins can also hide the users list from logged-out visitors.', 'iworksie-security-audit' ),
+				__( 'This is not a hole on its own, but it makes password guessing easier. Use strong passwords and two-factor login (see "Login protection"), and make sure each user\'s "Display name publicly as" is not their username. Many security plugins can also hide the users list from logged-out visitors.', 'cokama-security-audit' ),
 				array( 'matches' => $matches )
 			);
 		}
-		return $this->result( 'good', __( 'Usernames are not shown to logged-out visitors.', 'iworksie-security-audit' ), $why, $this->no_action() );
+		return $this->result( 'good', __( 'Usernames are not shown to logged-out visitors.', 'cokama-security-audit' ), $why, $this->no_action() );
 	}
 
 	/**

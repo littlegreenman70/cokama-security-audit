@@ -1,5 +1,5 @@
 /**
- * iWorks.ie Security Audit: run every check one request at a time.
+ * Cokama Security Audit: run every check one request at a time.
  */
 (function () {
 	'use strict';
@@ -11,7 +11,7 @@
 			body.append(key, data[key]);
 		});
 		var url =
-			(window.iwiesaAdmin && window.iwiesaAdmin.ajaxUrl) ||
+			(window.cokama_saAdmin && window.cokama_saAdmin.ajaxUrl) ||
 			(window.iwtCore && window.iwtCore.ajaxUrl) ||
 			'';
 		return window
@@ -35,7 +35,7 @@
 	}
 
 	function strings() {
-		return (window.iwiesaAdmin && window.iwiesaAdmin.strings) || {};
+		return (window.cokama_saAdmin && window.cokama_saAdmin.strings) || {};
 	}
 
 	function setButtons(buttons, html, disabled) {
@@ -54,7 +54,7 @@
 		if (!list) {
 			return;
 		}
-		var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-iwiesa-run-audit]'));
+		var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-cokama-sa-run-audit]'));
 		var labels = buttons.map(function (btn) {
 			return btn.getAttribute('data-label') || btn.textContent;
 		});
@@ -112,8 +112,8 @@
 				btn.disabled = false;
 				btn.textContent = labels[i];
 			});
-			return post('iwiesa_finish_audit', { nonce: cfg.checksNonce }).then(function (json) {
-				var el = document.querySelector('.iwiesa-last-checked');
+			return post('cokama_sa_finish_audit', { nonce: cfg.checksNonce }).then(function (json) {
+				var el = document.querySelector('.cokama-sa-last-checked');
 				if (el && json && json.success && json.data && json.data.last_checked) {
 					el.textContent = json.data.last_checked;
 				}
@@ -122,7 +122,7 @@
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {
-		document.querySelectorAll('[data-iwiesa-run-audit]').forEach(function (btn) {
+		document.querySelectorAll('[data-cokama-sa-run-audit]').forEach(function (btn) {
 			btn.setAttribute('data-label', btn.textContent);
 			btn.addEventListener('click', runAudit);
 		});

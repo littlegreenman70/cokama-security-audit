@@ -5,7 +5,7 @@ parameters:
 	level: 6
 	treatPhpDocTypesAsCertain: false
 	paths:
-		- iworksie-security-audit.php
+		- cokama-security-audit.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

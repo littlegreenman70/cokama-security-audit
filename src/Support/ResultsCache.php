@@ -2,10 +2,10 @@
 /**
  * Persist check results between admin loads.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Non-autoloaded option cache for check results.
@@ -14,7 +14,7 @@ namespace IWorksIE\SecurityAudit\Support;
  */
 final class ResultsCache {
 
-	const OPTION = 'iwiesa_results';
+	const OPTION = 'cokama_sa_results';
 
 	/**
 	 * Replace the full results set (CLI / internal).
@@ -184,11 +184,11 @@ final class ResultsCache {
 	public static function last_checked_label() {
 		$data = self::load();
 		if ( null === $data || empty( $data['time'] ) ) {
-			return __( 'Not audited yet.', 'iworksie-security-audit' );
+			return __( 'Not audited yet.', 'cokama-security-audit' );
 		}
 		return sprintf(
 			/* translators: %s: human time difference */
-			__( 'Last audited %s ago', 'iworksie-security-audit' ),
+			__( 'Last audited %s ago', 'cokama-security-audit' ),
 			human_time_diff( (int) $data['time'], time() )
 		);
 	}

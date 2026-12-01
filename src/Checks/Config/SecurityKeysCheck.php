@@ -2,13 +2,13 @@
 /**
  * Authentication keys and salts.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Config;
+namespace Cokama\SecurityAudit\Checks\Config;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Keys present, unique, long, not the sample phrase.
@@ -24,7 +24,7 @@ final class SecurityKeysCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Security keys and salts', 'iworksie-security-audit' );
+		return __( 'Security keys and salts', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -40,8 +40,8 @@ final class SecurityKeysCheck extends BaseCheck {
 		}
 		$problems = self::problems( $values );
 
-		$why = __( 'These random values sign the login cookies. If they are missing, weak or the sample text, someone could forge a cookie and log in without a password.', 'iworksie-security-audit' );
-		$fix = __( 'Get a fresh set from https://api.wordpress.org/secret-key/1.1/salt/ and replace the eight define() lines in wp-config.php. Everyone will be logged out once, which is expected.', 'iworksie-security-audit' );
+		$why = __( 'These random values sign the login cookies. If they are missing, weak or the sample text, someone could forge a cookie and log in without a password.', 'cokama-security-audit' );
+		$fix = __( 'Get a fresh set from https://api.wordpress.org/secret-key/1.1/salt/ and replace the eight define() lines in wp-config.php. Everyone will be logged out once, which is expected.', 'cokama-security-audit' );
 
 		if ( ! empty( $problems['default'] ) || ! empty( $problems['weak'] ) ) {
 			$names = array_merge( $problems['default'], $problems['weak'] );
@@ -49,7 +49,7 @@ final class SecurityKeysCheck extends BaseCheck {
 				'critical',
 				sprintf(
 					/* translators: %s: list of constant names */
-					__( 'These keys still use the sample text or are too short: %s.', 'iworksie-security-audit' ),
+					__( 'These keys still use the sample text or are too short: %s.', 'cokama-security-audit' ),
 					implode( ', ', $names )
 				),
 				$why,
@@ -63,7 +63,7 @@ final class SecurityKeysCheck extends BaseCheck {
 				'recommended',
 				sprintf(
 					/* translators: %s: list of constant names */
-					__( 'These keys are missing from wp-config.php or share the same value: %s. WordPress falls back to keys stored in the database, which is weaker.', 'iworksie-security-audit' ),
+					__( 'These keys are missing from wp-config.php or share the same value: %s. WordPress falls back to keys stored in the database, which is weaker.', 'cokama-security-audit' ),
 					implode( ', ', $names )
 				),
 				$why,
@@ -71,7 +71,7 @@ final class SecurityKeysCheck extends BaseCheck {
 				array( 'keys' => $names )
 			);
 		}
-		return $this->result( 'good', __( 'All eight keys and salts are set, long and unique.', 'iworksie-security-audit' ), $why, $this->no_action() );
+		return $this->result( 'good', __( 'All eight keys and salts are set, long and unique.', 'cokama-security-audit' ), $why, $this->no_action() );
 	}
 
 	/**

@@ -2,13 +2,13 @@
 /**
  * Errors shown to visitors / debug log in a public place.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Config;
+namespace Cokama\SecurityAudit\Checks\Config;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * WP_DEBUG / WP_DEBUG_DISPLAY / display_errors / WP_DEBUG_LOG.
@@ -22,7 +22,7 @@ final class DebugDisplayCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Error messages shown to visitors', 'iworksie-security-audit' );
+		return __( 'Error messages shown to visitors', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -38,8 +38,8 @@ final class DebugDisplayCheck extends BaseCheck {
 		$log         = $debug && defined( 'WP_DEBUG_LOG' ) ? constant( 'WP_DEBUG_LOG' ) : false;
 		$public_log  = true === $log || ( is_string( $log ) && '' !== $log && $this->inside_web_root( $log ) );
 
-		$why  = __( 'PHP errors show file paths, plugin names and sometimes database details to anyone who triggers them. Attackers use this to find weak spots.', 'iworksie-security-audit' );
-		$fix  = __( 'In wp-config.php set define( \'WP_DEBUG\', false ); or keep debugging on but hidden with define( \'WP_DEBUG_DISPLAY\', false ); and @ini_set( \'display_errors\', 0 );', 'iworksie-security-audit' );
+		$why  = __( 'PHP errors show file paths, plugin names and sometimes database details to anyone who triggers them. Attackers use this to find weak spots.', 'cokama-security-audit' );
+		$fix  = __( 'In wp-config.php set define( \'WP_DEBUG\', false ); or keep debugging on but hidden with define( \'WP_DEBUG_DISPLAY\', false ); and @ini_set( \'display_errors\', 0 );', 'cokama-security-audit' );
 		$data = array(
 			'wp_debug'         => $debug,
 			'wp_debug_display' => $wp_display,
@@ -50,10 +50,10 @@ final class DebugDisplayCheck extends BaseCheck {
 		if ( $wp_display || ( $ini_display && ! ( $debug && defined( 'WP_DEBUG_DISPLAY' ) && ! WP_DEBUG_DISPLAY ) ) ) {
 			$status = $this->is_dev_environment() ? 'info' : ( $wp_display ? 'critical' : 'recommended' );
 			$text   = $wp_display
-				? __( 'WP_DEBUG is on and errors are printed on the page for every visitor to see.', 'iworksie-security-audit' )
-				: __( 'PHP is set to show errors on the page (display_errors is on). Warnings will be visible to visitors.', 'iworksie-security-audit' );
+				? __( 'WP_DEBUG is on and errors are printed on the page for every visitor to see.', 'cokama-security-audit' )
+				: __( 'PHP is set to show errors on the page (display_errors is on). Warnings will be visible to visitors.', 'cokama-security-audit' );
 			if ( 'info' === $status ) {
-				$text .= ' ' . __( 'This site is marked as a local or development copy, so this is fine here. Make sure it is off on the live site.', 'iworksie-security-audit' );
+				$text .= ' ' . __( 'This site is marked as a local or development copy, so this is fine here. Make sure it is off on the live site.', 'cokama-security-audit' );
 			}
 			return $this->result( $status, $text, $why, $fix, $data );
 		}
@@ -61,14 +61,14 @@ final class DebugDisplayCheck extends BaseCheck {
 		if ( $public_log ) {
 			return $this->result(
 				$this->is_dev_environment() ? 'info' : 'recommended',
-				__( 'Errors are hidden from visitors, but the debug log is written inside the website folder (wp-content/debug.log by default), where it can be downloaded.', 'iworksie-security-audit' ),
+				__( 'Errors are hidden from visitors, but the debug log is written inside the website folder (wp-content/debug.log by default), where it can be downloaded.', 'cokama-security-audit' ),
 				$why,
-				__( 'Point the log outside the website folder, for example define( \'WP_DEBUG_LOG\', \'/home/you/logs/wp-debug.log\' ); or turn it off when you are not debugging.', 'iworksie-security-audit' ),
+				__( 'Point the log outside the website folder, for example define( \'WP_DEBUG_LOG\', \'/home/you/logs/wp-debug.log\' ); or turn it off when you are not debugging.', 'cokama-security-audit' ),
 				$data
 			);
 		}
 
-		return $this->result( 'good', __( 'Errors are not shown to visitors.', 'iworksie-security-audit' ), $why, $this->no_action(), $data );
+		return $this->result( 'good', __( 'Errors are not shown to visitors.', 'cokama-security-audit' ), $why, $this->no_action(), $data );
 	}
 
 	/**

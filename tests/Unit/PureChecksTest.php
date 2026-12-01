@@ -2,22 +2,22 @@
 /**
  * Pure helpers inside checks.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Unit;
+namespace Cokama\SecurityAudit\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\SecurityAudit\Checks\Access\AdminUsernameCheck;
-use IWorksIE\SecurityAudit\Checks\Access\LoginProtectionCheck;
-use IWorksIE\SecurityAudit\Checks\Access\UserEnumerationCheck;
-use IWorksIE\SecurityAudit\Checks\Config\DebugDisplayCheck;
-use IWorksIE\SecurityAudit\Checks\Config\DirectoryListingCheck;
-use IWorksIE\SecurityAudit\Checks\Config\SecurityKeysCheck;
-use IWorksIE\SecurityAudit\Checks\Server\FilePermissionsCheck;
-use IWorksIE\SecurityAudit\Checks\Server\SecurityHeadersCheck;
-use IWorksIE\SecurityAudit\Checks\Software\CoreUpdatesCheck;
+use Cokama\SecurityAudit\Checks\Access\AdminUsernameCheck;
+use Cokama\SecurityAudit\Checks\Access\LoginProtectionCheck;
+use Cokama\SecurityAudit\Checks\Access\UserEnumerationCheck;
+use Cokama\SecurityAudit\Checks\Config\DebugDisplayCheck;
+use Cokama\SecurityAudit\Checks\Config\DirectoryListingCheck;
+use Cokama\SecurityAudit\Checks\Config\SecurityKeysCheck;
+use Cokama\SecurityAudit\Checks\Server\FilePermissionsCheck;
+use Cokama\SecurityAudit\Checks\Server\SecurityHeadersCheck;
+use Cokama\SecurityAudit\Checks\Software\CoreUpdatesCheck;
 use PHPUnit\Framework\TestCase;
 
 /**

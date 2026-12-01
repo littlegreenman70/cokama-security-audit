@@ -2,13 +2,13 @@
 /**
  * Inactive plugins and themes still on the server.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Software;
+namespace Cokama\SecurityAudit\Checks\Software;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Deactivated code can still be attacked directly.
@@ -22,7 +22,7 @@ final class InactiveCodeCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Inactive plugins and themes', 'iworksie-security-audit' );
+		return __( 'Inactive plugins and themes', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -35,7 +35,7 @@ final class InactiveCodeCheck extends BaseCheck {
 		if ( ! function_exists( 'get_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		$why = __( 'Deactivated plugins and themes are still on the server, and their files can often be reached directly. They also stop getting attention, so they fall behind on updates.', 'iworksie-security-audit' );
+		$why = __( 'Deactivated plugins and themes are still on the server, and their files can often be reached directly. They also stop getting attention, so they fall behind on updates.', 'cokama-security-audit' );
 
 		$matches = array();
 		foreach ( get_plugins() as $file => $plugin ) {
@@ -44,7 +44,7 @@ final class InactiveCodeCheck extends BaseCheck {
 			}
 			$matches[] = array(
 				'relative' => (string) $plugin['Name'],
-				'kind'     => __( 'Plugin', 'iworksie-security-audit' ),
+				'kind'     => __( 'Plugin', 'cokama-security-audit' ),
 			);
 		}
 
@@ -69,24 +69,24 @@ final class InactiveCodeCheck extends BaseCheck {
 		foreach ( $inactive_themes as $theme ) {
 			$matches[] = array(
 				'relative' => (string) $theme->get( 'Name' ),
-				'kind'     => __( 'Theme', 'iworksie-security-audit' ),
+				'kind'     => __( 'Theme', 'cokama-security-audit' ),
 			);
 		}
 
 		if ( empty( $matches ) ) {
-			return $this->result( 'good', __( 'No unused plugins or themes are lying around.', 'iworksie-security-audit' ), $why, $this->no_action() );
+			return $this->result( 'good', __( 'No unused plugins or themes are lying around.', 'cokama-security-audit' ), $why, $this->no_action() );
 		}
 		return $this->result(
 			'recommended',
 			sprintf(
 				/* translators: %d: number of items */
-				_n( '%d inactive plugin or theme is still installed.', '%d inactive plugins and themes are still installed.', count( $matches ), 'iworksie-security-audit' ),
+				_n( '%d inactive plugin or theme is still installed.', '%d inactive plugins and themes are still installed.', count( $matches ), 'cokama-security-audit' ),
 				count( $matches )
 			),
 			$why,
-			__( 'Delete anything you are not going to use again (Plugins > Inactive, and Appearance > Themes). Keeping one default theme such as Twenty Twenty-Five as a fallback is fine.', 'iworksie-security-audit' ),
+			__( 'Delete anything you are not going to use again (Plugins > Inactive, and Appearance > Themes). Keeping one default theme such as Twenty Twenty-Five as a fallback is fine.', 'cokama-security-audit' ),
 			array( 'matches' => $matches ),
-			array( $this->action( __( 'Inactive plugins', 'iworksie-security-audit' ), 'plugins.php?plugin_status=inactive' ) )
+			array( $this->action( __( 'Inactive plugins', 'cokama-security-audit' ), 'plugins.php?plugin_status=inactive' ) )
 		);
 	}
 }

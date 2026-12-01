@@ -2,14 +2,14 @@
 /**
  * PHP version still getting security fixes.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Software;
+namespace Cokama\SecurityAudit\Checks\Software;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Support\PhpEol;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Support\PhpEol;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * PHP end-of-life.
@@ -23,7 +23,7 @@ final class PhpVersionCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'PHP version', 'iworksie-security-audit' );
+		return __( 'PHP version', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -35,15 +35,15 @@ final class PhpVersionCheck extends BaseCheck {
 	public function run() {
 		$version = PHP_VERSION;
 		$status  = PhpEol::classify( $version );
-		$why     = __( 'PHP is the language WordPress runs on. Once a PHP version reaches end of life, newly found security holes in it are never fixed.', 'iworksie-security-audit' );
-		$fix     = __( 'Ask your host to move the site to a supported PHP version (8.3 or newer is a good target). Most hosts have a PHP switch in their control panel. Take a backup first.', 'iworksie-security-audit' );
+		$why     = __( 'PHP is the language WordPress runs on. Once a PHP version reaches end of life, newly found security holes in it are never fixed.', 'cokama-security-audit' );
+		$fix     = __( 'Ask your host to move the site to a supported PHP version (8.3 or newer is a good target). Most hosts have a PHP switch in their control panel. Take a backup first.', 'cokama-security-audit' );
 		$data    = array( 'version' => $version );
 
 		if ( 'critical' === $status ) {
 			return $this->result(
 				'critical',
 				/* translators: %s: PHP version */
-				sprintf( __( 'PHP %s no longer gets security fixes.', 'iworksie-security-audit' ), $version ),
+				sprintf( __( 'PHP %s no longer gets security fixes.', 'cokama-security-audit' ), $version ),
 				$why,
 				$fix,
 				$data
@@ -53,7 +53,7 @@ final class PhpVersionCheck extends BaseCheck {
 			return $this->result(
 				'recommended',
 				/* translators: %s: PHP version */
-				sprintf( __( 'PHP %s only gets security fixes now and will reach end of life soon.', 'iworksie-security-audit' ), $version ),
+				sprintf( __( 'PHP %s only gets security fixes now and will reach end of life soon.', 'cokama-security-audit' ), $version ),
 				$why,
 				$fix,
 				$data
@@ -62,7 +62,7 @@ final class PhpVersionCheck extends BaseCheck {
 		return $this->result(
 			'good',
 			/* translators: %s: PHP version */
-			sprintf( __( 'PHP %s is fully supported.', 'iworksie-security-audit' ), $version ),
+			sprintf( __( 'PHP %s is fully supported.', 'cokama-security-audit' ), $version ),
 			$why,
 			$this->no_action(),
 			$data

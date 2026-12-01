@@ -2,14 +2,14 @@
 /**
  * World-writable files and folders.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Server;
+namespace Cokama\SecurityAudit\Checks\Server;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Support\FileExposure;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Support\FileExposure;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Key paths that any user on the server could change.
@@ -23,7 +23,7 @@ final class FilePermissionsCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'File permissions', 'iworksie-security-audit' );
+		return __( 'File permissions', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -33,10 +33,10 @@ final class FilePermissionsCheck extends BaseCheck {
 
 	/** @return Result */
 	public function run() {
-		$why = __( 'A file that is "world-writable" (permission 777 or 666) can be changed by any account or script on the server. On shared hosting that can include other customers\' hacked sites.', 'iworksie-security-audit' );
+		$why = __( 'A file that is "world-writable" (permission 777 or 666) can be changed by any account or script on the server. On shared hosting that can include other customers\' hacked sites.', 'cokama-security-audit' );
 
 		if ( '\\' === DIRECTORY_SEPARATOR ) {
-			return $this->result( 'info', __( 'This server runs Windows, where these permission checks do not apply.', 'iworksie-security-audit' ), $why, $this->no_action() );
+			return $this->result( 'info', __( 'This server runs Windows, where these permission checks do not apply.', 'cokama-security-audit' ), $why, $this->no_action() );
 		}
 
 		$matches = array();
@@ -70,13 +70,13 @@ final class FilePermissionsCheck extends BaseCheck {
 		if ( ! empty( $matches ) ) {
 			return $this->result(
 				'critical',
-				__( 'Some important files or folders can be changed by anyone on the server.', 'iworksie-security-audit' ),
+				__( 'Some important files or folders can be changed by anyone on the server.', 'cokama-security-audit' ),
 				$why,
-				__( 'Ask your host (or use your file manager) to set folders to 755 and files to 644; wp-config.php can be 640 or 600. Never use 777.', 'iworksie-security-audit' ),
+				__( 'Ask your host (or use your file manager) to set folders to 755 and files to 644; wp-config.php can be 640 or 600. Never use 777.', 'cokama-security-audit' ),
 				array( 'matches' => $matches )
 			);
 		}
-		return $this->result( 'good', __( 'wp-config.php, .htaccess and the main WordPress folders are not world-writable.', 'iworksie-security-audit' ), $why, $this->no_action() );
+		return $this->result( 'good', __( 'wp-config.php, .htaccess and the main WordPress folders are not world-writable.', 'cokama-security-audit' ), $why, $this->no_action() );
 	}
 
 	/**

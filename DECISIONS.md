@@ -2,6 +2,7 @@
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
+| 2026-12-01 | Rename to Cokama Security Audit 1.2.20 (`cokama-security-audit`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-26 | Prefix `iwiesa` / `IWIESA`, namespace `IWorksIE\SecurityAudit`, Strauss prefix `IWorksIE\SecurityAudit\Vendor\` | Build plan §3 (per-plugin short prefix "sa"). |
 | 2026-11-26 | Plugin code targets PHP 7.4 syntax from the start; PHPCompatibilityWP `7.4-` in PHPCS; smoke-tested on real PHP 7.4, 8.1, 8.2, 8.3, 8.4 | Cormac: base the code on an earlier PHP version and test it. |
 | 2026-11-26 | Exposure checks only probe files that exist on disk, then require a content signature | Guessing URLs causes false positives (soft 404s) and noise; competitors' false positives are a top complaint. |

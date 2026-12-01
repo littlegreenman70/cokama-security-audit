@@ -2,18 +2,18 @@
 /**
  * WordPress.org API response parsing.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Unit;
+namespace Cokama\SecurityAudit\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\SecurityAudit\Support\WporgPlugins;
+use Cokama\SecurityAudit\Support\WporgPlugins;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityAudit\Support\WporgPlugins
+ * @covers \Cokama\SecurityAudit\Support\WporgPlugins
  */
 final class WporgPluginsTest extends TestCase {
 

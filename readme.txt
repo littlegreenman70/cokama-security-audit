@@ -1,10 +1,10 @@
-=== iWorks.ie Security Audit ===
+=== Cokama Security Audit ===
 Contributors: littlegreenman
 Tags: security, audit, hardening, backup, vulnerability
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A read-only security audit. Finds exposed backups and config files, risky settin
 
 == Description ==
 
-iWorks.ie Security Audit is **an audit, not a firewall**. It does nothing until you click "Run audit", so it adds no load to your site and sits happily alongside Wordfence, Solid Security or any other security plugin.
+Cokama Security Audit is **an audit, not a firewall**. It does nothing until you click "Run audit", so it adds no load to your site and sits happily alongside Wordfence, Solid Security or any other security plugin.
 
 **It proves what it finds.** For files such as `wp-config.php.bak`, `.env`, `backup.zip` or a `.git` folder, the audit requests each one the way a logged-out visitor would and only marks it Critical when the real file comes back, so you are not chasing false alarms.
 
@@ -57,7 +57,7 @@ Every finding uses the same Good / Recommended / Critical language as WordPress 
 
 Optional: switch on a weekly audit with one short summary email (off by default).
 
-Also available from the command line: `wp iworksie-security audit`.
+Also available from the command line: `wp cokama-security audit`.
 
 Need a hand fixing what it finds, or a custom plugin? iWorks builds them: https://www.iworks.ie
 
@@ -68,13 +68,13 @@ This plugin makes outgoing requests only while an audit runs (when you click "Ru
 * **Your own site.** It requests a few of your own site's addresses (for example a file name it found in your website folder, `/wp-json/wp/v2/users`, `/xmlrpc.php` and your home page) without logging in, to see what a visitor would see. These requests go only to your own site.
 * **WordPress.org plugin directory API** (`https://api.wordpress.org/plugins/info/1.2/`). For each installed plugin that comes from WordPress.org, it sends the plugin's slug (its folder name) to find out whether the plugin has been closed or not updated in two years. No other data is sent. Results are cached for three days. WordPress.org privacy policy: https://wordpress.org/about/privacy/
 
-It collects no analytics and sends nothing to iWorks.
+It collects no analytics and sends nothing to iWorks Ireland.
 
 == Installation ==
 
-1. Install from Plugins > Add New, or upload the `iworksie-security-audit` folder to `/wp-content/plugins/`.
+1. Install from Plugins > Add New, or upload the `cokama-security-audit` folder to `/wp-content/plugins/`.
 2. Activate the plugin.
-3. Open **iWorks Tools > Security Audit** and click **Run audit**.
+3. Open **Cokama Tools > Security Audit** and click **Run audit**.
 
 == Frequently Asked Questions ==
 
@@ -96,7 +96,7 @@ The file is on your server but your server refused to send it when we asked. Tha
 
 = What do I do about a Critical finding? =
 
-Each finding explains how to fix it. If you would rather someone did it for you, send the report (Report tab) to your developer or host, or to iWorks.
+Each finding explains how to fix it. If you would rather someone did it for you, send the report (Report tab) to your developer or host, or to iWorks Ireland.
 
 = Does it work on multisite? =
 
@@ -111,6 +111,9 @@ Yes. On multisite only super admins can run the audit.
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama Security Audit. Improved file path handling and output escaping.
+
 = 1.2.19 =
 
 * Version set to 1.2.19 for wordpress.org submission.
@@ -118,7 +121,10 @@ Yes. On multisite only super admins can run the audit.
 
 == Upgrade Notice ==
 
+= 1.2.20 =
+Renamed to Cokama Security Audit. Improved file path handling and output escaping.
+
 = 1.2.19 =
 First release.
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/

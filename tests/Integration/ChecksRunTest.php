@@ -2,13 +2,13 @@
 /**
  * Every check runs cleanly and the exposure logic works end to end.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Integration;
+namespace Cokama\SecurityAudit\Tests\Integration;
 
-use IWorksIE\SecurityAudit\Plugin;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Plugin;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 use WP_UnitTestCase;
 
 /**
@@ -124,7 +124,7 @@ final class ChecksRunTest extends WP_UnitTestCase {
 		$url                     = $this->make_file( 'wp-config.php.bak', "<?php define( 'DB_NAME', 'x' );" );
 		$this->responses[ $url ] = array( 200, "<?php define( 'DB_NAME', 'x' );" );
 
-		$result = ( new \IWorksIE\SecurityAudit\Checks\Exposure\SecretFilesCheck() )->run();
+		$result = ( new \Cokama\SecurityAudit\Checks\Exposure\SecretFilesCheck() )->run();
 		$this->assertSame( 'critical', $result->status() );
 		$data = $result->data();
 		$this->assertSame( 'wp-config.php.bak', $data['matches'][0]['relative'] );
@@ -134,10 +134,10 @@ final class ChecksRunTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_blocked_file_is_recommended_not_critical() {
-		$url                     = $this->make_file( 'iwiesa-test.sql', 'CREATE TABLE x;' );
+		$url                     = $this->make_file( 'cokama-sa-test.sql', 'CREATE TABLE x;' );
 		$this->responses[ $url ] = array( 403, '<html><body>Forbidden</body></html>' );
 
-		$result = ( new \IWorksIE\SecurityAudit\Checks\Exposure\BackupFilesCheck() )->run();
+		$result = ( new \Cokama\SecurityAudit\Checks\Exposure\BackupFilesCheck() )->run();
 		$this->assertSame( 'recommended', $result->status() );
 	}
 
@@ -150,7 +150,7 @@ final class ChecksRunTest extends WP_UnitTestCase {
 		$url                     = $this->make_file( 'debug.log', 'PHP Warning: secret path' );
 		$this->responses[ $url ] = array( 200, '<!DOCTYPE html><html><head><title>Not found</title></head></html>' );
 
-		$result = ( new \IWorksIE\SecurityAudit\Checks\Exposure\LogFilesCheck() )->run();
+		$result = ( new \Cokama\SecurityAudit\Checks\Exposure\LogFilesCheck() )->run();
 		$this->assertSame( 'recommended', $result->status() );
 	}
 
@@ -174,10 +174,10 @@ final class ChecksRunTest extends WP_UnitTestCase {
 				),
 			)
 		);
-		delete_option( 'iwiesa_wporg_cache' );
+		delete_option( 'cokama_sa_wporg_cache' );
 		$this->responses['https://api.wordpress.org/plugins/info/1.2/'] = array( 404, '{"error":"closed","closed":true,"reason":"security-issue"}' );
 
-		$result = ( new \IWorksIE\SecurityAudit\Checks\Software\AbandonedPluginsCheck() )->run();
+		$result = ( new \Cokama\SecurityAudit\Checks\Software\AbandonedPluginsCheck() )->run();
 		$this->assertSame( 'critical', $result->status() );
 	}
 }

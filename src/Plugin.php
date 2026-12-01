@@ -2,39 +2,39 @@
 /**
  * Plugin bootstrap.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit;
+namespace Cokama\SecurityAudit;
 
-use IWorksIE\SecurityAudit\Admin\Ajax;
-use IWorksIE\SecurityAudit\Admin\Screens;
-use IWorksIE\SecurityAudit\Checks\Access\AdminUsernameCheck;
-use IWorksIE\SecurityAudit\Checks\Access\LoginProtectionCheck;
-use IWorksIE\SecurityAudit\Checks\Access\UserEnumerationCheck;
-use IWorksIE\SecurityAudit\Checks\Access\XmlRpcCheck;
-use IWorksIE\SecurityAudit\Checks\Config\AutoUpdatesCheck;
-use IWorksIE\SecurityAudit\Checks\Config\DebugDisplayCheck;
-use IWorksIE\SecurityAudit\Checks\Config\DirectoryListingCheck;
-use IWorksIE\SecurityAudit\Checks\Config\FileEditorCheck;
-use IWorksIE\SecurityAudit\Checks\Config\HttpsCheck;
-use IWorksIE\SecurityAudit\Checks\Config\RegistrationCheck;
-use IWorksIE\SecurityAudit\Checks\Config\SecurityKeysCheck;
-use IWorksIE\SecurityAudit\Checks\Exposure\BackupFilesCheck;
-use IWorksIE\SecurityAudit\Checks\Exposure\LogFilesCheck;
-use IWorksIE\SecurityAudit\Checks\Exposure\SecretFilesCheck;
-use IWorksIE\SecurityAudit\Checks\Exposure\VersionControlCheck;
-use IWorksIE\SecurityAudit\Checks\Server\FilePermissionsCheck;
-use IWorksIE\SecurityAudit\Checks\Server\SecurityHeadersCheck;
-use IWorksIE\SecurityAudit\Checks\Software\AbandonedPluginsCheck;
-use IWorksIE\SecurityAudit\Checks\Software\CoreUpdatesCheck;
-use IWorksIE\SecurityAudit\Checks\Software\ExtensionUpdatesCheck;
-use IWorksIE\SecurityAudit\Checks\Software\InactiveCodeCheck;
-use IWorksIE\SecurityAudit\Checks\Software\PhpVersionCheck;
-use IWorksIE\SecurityAudit\Cli\Command;
-use IWorksIE\SecurityAudit\Support\Settings;
-use IWorksIE\SecurityAudit\Support\WeeklyEmail;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Core;
+use Cokama\SecurityAudit\Admin\Ajax;
+use Cokama\SecurityAudit\Admin\Screens;
+use Cokama\SecurityAudit\Checks\Access\AdminUsernameCheck;
+use Cokama\SecurityAudit\Checks\Access\LoginProtectionCheck;
+use Cokama\SecurityAudit\Checks\Access\UserEnumerationCheck;
+use Cokama\SecurityAudit\Checks\Access\XmlRpcCheck;
+use Cokama\SecurityAudit\Checks\Config\AutoUpdatesCheck;
+use Cokama\SecurityAudit\Checks\Config\DebugDisplayCheck;
+use Cokama\SecurityAudit\Checks\Config\DirectoryListingCheck;
+use Cokama\SecurityAudit\Checks\Config\FileEditorCheck;
+use Cokama\SecurityAudit\Checks\Config\HttpsCheck;
+use Cokama\SecurityAudit\Checks\Config\RegistrationCheck;
+use Cokama\SecurityAudit\Checks\Config\SecurityKeysCheck;
+use Cokama\SecurityAudit\Checks\Exposure\BackupFilesCheck;
+use Cokama\SecurityAudit\Checks\Exposure\LogFilesCheck;
+use Cokama\SecurityAudit\Checks\Exposure\SecretFilesCheck;
+use Cokama\SecurityAudit\Checks\Exposure\VersionControlCheck;
+use Cokama\SecurityAudit\Checks\Server\FilePermissionsCheck;
+use Cokama\SecurityAudit\Checks\Server\SecurityHeadersCheck;
+use Cokama\SecurityAudit\Checks\Software\AbandonedPluginsCheck;
+use Cokama\SecurityAudit\Checks\Software\CoreUpdatesCheck;
+use Cokama\SecurityAudit\Checks\Software\ExtensionUpdatesCheck;
+use Cokama\SecurityAudit\Checks\Software\InactiveCodeCheck;
+use Cokama\SecurityAudit\Checks\Software\PhpVersionCheck;
+use Cokama\SecurityAudit\Cli\Command;
+use Cokama\SecurityAudit\Support\Settings;
+use Cokama\SecurityAudit\Support\WeeklyEmail;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Core;
 
 /**
  * Singleton plugin entry.
@@ -82,19 +82,19 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file'   => IWIESA_FILE,
-				'slug'          => 'iworksie-security-audit',
-				'prefix'        => 'iwiesa',
-				'name'          => __( 'Security Audit', 'iworksie-security-audit' ),
-				'version'       => IWIESA_VERSION,
-				'text_domain'   => 'iworksie-security-audit',
+				'plugin_file'   => COKAMA_SA_FILE,
+				'slug'          => 'cokama-security-audit',
+				'prefix'        => 'cokama_sa',
+				'name'          => __( 'Security Audit', 'cokama-security-audit' ),
+				'version'       => COKAMA_SA_VERSION,
+				'text_domain'   => 'cokama-security-audit',
 				'capability'    => $cap,
-				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-security-audit/',
-				'description'   => __( 'Finds exposed backups and config files, risky settings and abandoned plugins, with plain-English fixes.', 'iworksie-security-audit' ),
+				'wporg_url'     => 'https://wordpress.org/plugins/cokama-security-audit/',
+				'description'   => __( 'Finds exposed backups and config files, risky settings and abandoned plugins, with plain-English fixes.', 'cokama-security-audit' ),
 				'icon'          => 'dashicons-shield',
-				'tagline'       => __( 'An audit, not a firewall: runs only when you ask and never changes your site.', 'iworksie-security-audit' ),
+				'tagline'       => __( 'An audit, not a firewall: runs only when you ask and never changes your site.', 'cokama-security-audit' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/security-audit/',
-				'service_line'  => __( 'Want these weak spots closed for you? iWorks can fix them and keep them fixed on a yearly plan →', 'iworksie-security-audit' ),
+				'service_line'  => __( 'Want these weak spots closed for you? iWorks Ireland can fix them and keep them fixed on a yearly plan →', 'cokama-security-audit' ),
 			)
 		);
 
@@ -104,9 +104,9 @@ final class Plugin {
 
 		$screens = new Screens( $this->core );
 		$this->core->menu()->add_submenu(
-			__( 'Security Audit', 'iworksie-security-audit' ),
-			__( 'Security Audit', 'iworksie-security-audit' ),
-			'iworksie-security-audit',
+			__( 'Security Audit', 'cokama-security-audit' ),
+			__( 'Security Audit', 'cokama-security-audit' ),
+			'cokama-security-audit',
 			array( $screens, 'render' )
 		);
 
@@ -126,41 +126,41 @@ final class Plugin {
 	 * @return void
 	 */
 	public function enqueue_assets( $hook ) {
-		if ( null === $this->core || false === strpos( (string) $hook, 'iworksie-security-audit' ) ) {
+		if ( null === $this->core || false === strpos( (string) $hook, 'cokama-security-audit' ) ) {
 			return;
 		}
 		wp_enqueue_script(
-			'iwiesa-admin',
-			IWIESA_URL . 'assets/js/admin.js',
-			array( 'iwiesa-iwt-core' ),
-			IWIESA_VERSION,
+			'cokama-sa-admin',
+			COKAMA_SA_URL . 'assets/js/admin.js',
+			array( 'cokama-sa-iwt-core' ),
+			COKAMA_SA_VERSION,
 			true
 		);
 		wp_localize_script(
-			'iwiesa-admin',
-			'iwiesaAdmin',
+			'cokama-sa-admin',
+			'cokama_saAdmin',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'strings' => array(
 					/* translators: 1: current check number, 2: total checks */
-					'progress' => __( 'Checking {current} of {total}…', 'iworksie-security-audit' ),
-					'failed'   => __( 'This check could not run. Try again.', 'iworksie-security-audit' ),
-					'runAudit' => __( 'Run audit', 'iworksie-security-audit' ),
+					'progress' => __( 'Checking {current} of {total}…', 'cokama-security-audit' ),
+					'failed'   => __( 'This check could not run. Try again.', 'cokama-security-audit' ),
+					'runAudit' => __( 'Run audit', 'cokama-security-audit' ),
 				),
 			)
 		);
 		wp_enqueue_style(
-			'iwiesa-admin',
-			IWIESA_URL . 'assets/css/admin.css',
-			array( 'iwiesa-iwt-core' ),
-			IWIESA_VERSION
+			'cokama-sa-admin',
+			COKAMA_SA_URL . 'assets/css/admin.css',
+			array( 'cokama-sa-iwt-core' ),
+			COKAMA_SA_VERSION
 		);
 	}
 
 	/**
 	 * All checks, in display order (cheap local checks first, network checks last).
 	 *
-	 * @return array<int,\IWorksIE\SecurityAudit\Checks\BaseCheck>
+	 * @return array<int,\Cokama\SecurityAudit\Checks\BaseCheck>
 	 */
 	public static function checks() {
 		return array(

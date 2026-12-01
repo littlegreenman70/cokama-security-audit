@@ -2,13 +2,13 @@
 /**
  * Two-factor login / login attempt limits.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Access;
+namespace Cokama\SecurityAudit\Checks\Access;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Looks for well-known plugins that add 2FA or limit login attempts.
@@ -16,7 +16,7 @@ use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
 final class LoginProtectionCheck extends BaseCheck {
 
 	/**
-	 * Plugin folder => name. Filterable via iwiesa_login_protection_plugins.
+	 * Plugin folder => name. Filterable via cokama_sa_login_protection_plugins.
 	 *
 	 * @var array<string,string>
 	 */
@@ -53,7 +53,7 @@ final class LoginProtectionCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Login protection', 'iworksie-security-audit' );
+		return __( 'Login protection', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -63,16 +63,16 @@ final class LoginProtectionCheck extends BaseCheck {
 
 	/** @return Result */
 	public function run() {
-		$known = (array) apply_filters( 'iwiesa_login_protection_plugins', self::KNOWN );
+		$known = (array) apply_filters( 'cokama_sa_login_protection_plugins', self::KNOWN );
 		$found = self::detect( $this->active_plugin_files(), $known );
-		$why   = __( 'Stolen or guessed passwords are the most common way WordPress sites get taken over. Two-factor login (a code from your phone) or a limit on failed attempts stops almost all of it.', 'iworksie-security-audit' );
+		$why   = __( 'Stolen or guessed passwords are the most common way WordPress sites get taken over. Two-factor login (a code from your phone) or a limit on failed attempts stops almost all of it.', 'cokama-security-audit' );
 
 		if ( ! empty( $found ) ) {
 			return $this->result(
 				'good',
 				sprintf(
 					/* translators: %s: plugin names */
-					__( 'Login protection found: %s. Make sure two-factor login is switched on for every administrator.', 'iworksie-security-audit' ),
+					__( 'Login protection found: %s. Make sure two-factor login is switched on for every administrator.', 'cokama-security-audit' ),
 					implode( ', ', $found )
 				),
 				$why,
@@ -82,11 +82,11 @@ final class LoginProtectionCheck extends BaseCheck {
 		}
 		return $this->result(
 			'recommended',
-			__( 'No two-factor login or login-limit plugin was found. (Protection set up at your host or in a plugin we do not recognise will not show here.)', 'iworksie-security-audit' ),
+			__( 'No two-factor login or login-limit plugin was found. (Protection set up at your host or in a plugin we do not recognise will not show here.)', 'cokama-security-audit' ),
 			$why,
-			__( 'Install a free two-factor plugin such as "Two Factor" (maintained by WordPress contributors) and turn it on for every administrator. If you only want a limit on failed logins, "Limit Login Attempts Reloaded" is a popular free choice.', 'iworksie-security-audit' ),
+			__( 'Install a free two-factor plugin such as "Two Factor" (maintained by WordPress contributors) and turn it on for every administrator. If you only want a limit on failed logins, "Limit Login Attempts Reloaded" is a popular free choice.', 'cokama-security-audit' ),
 			array(),
-			array( $this->action( __( 'Find a two-factor plugin', 'iworksie-security-audit' ), 'plugin-install.php?s=two-factor&tab=search&type=term' ) )
+			array( $this->action( __( 'Find a two-factor plugin', 'cokama-security-audit' ), 'plugin-install.php?s=two-factor&tab=search&type=term' ) )
 		);
 	}
 

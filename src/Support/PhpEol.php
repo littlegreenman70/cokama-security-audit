@@ -4,10 +4,10 @@
  *
  * Update this table each year when PHP.net publishes new support dates.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Support;
+namespace Cokama\SecurityAudit\Support;
 
 /**
  * Classify the running PHP version against known support windows.

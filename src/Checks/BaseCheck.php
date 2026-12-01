@@ -2,13 +2,13 @@
 /**
  * Shared helpers for Security Audit checks.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks;
+namespace Cokama\SecurityAudit\Checks;
 
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Check;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Check;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Every check is read-only: it looks, it never changes anything.
@@ -51,7 +51,7 @@ abstract class BaseCheck implements Check {
 	 * @return string
 	 */
 	protected function no_action() {
-		return __( 'No action needed.', 'iworksie-security-audit' );
+		return __( 'No action needed.', 'cokama-security-audit' );
 	}
 
 	/**

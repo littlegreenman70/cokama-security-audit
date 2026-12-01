@@ -2,15 +2,15 @@
 /**
  * Plugin-specific AJAX endpoints.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Admin;
+namespace Cokama\SecurityAudit\Admin;
 
-use IWorksIE\SecurityAudit\Support\ResultsCache;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Core;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Strings;
+use Cokama\SecurityAudit\Support\ResultsCache;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Core;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Strings;
 
 /**
  * Run one check (results stored server-side) and stamp the run time.
@@ -33,16 +33,16 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
-		// Priority 5 so this runs (and exits) before core's generic iwiesa_run_check handler.
-		add_action( 'wp_ajax_iwiesa_run_check', array( $this, 'run_check' ), 5 );
-		add_action( 'wp_ajax_iwiesa_finish_audit', array( $this, 'finish_audit' ) );
+		// Priority 5 so this runs (and exits) before core's generic cokama_sa_run_check handler.
+		add_action( 'wp_ajax_cokama_sa_run_check', array( $this, 'run_check' ), 5 );
+		add_action( 'wp_ajax_cokama_sa_finish_audit', array( $this, 'finish_audit' ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function run_check() {
-		check_ajax_referer( 'iwiesa_checks', 'nonce' );
+		check_ajax_referer( 'cokama_sa_checks', 'nonce' );
 		if ( ! current_user_can( (string) $this->core->config( 'capability' ) ) ) {
 			wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
 		}
@@ -73,7 +73,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function finish_audit() {
-		check_ajax_referer( 'iwiesa_checks', 'nonce' );
+		check_ajax_referer( 'cokama_sa_checks', 'nonce' );
 		if ( ! current_user_can( (string) $this->core->config( 'capability' ) ) ) {
 			wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
 		}

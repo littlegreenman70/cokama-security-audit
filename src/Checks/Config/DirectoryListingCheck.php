@@ -2,14 +2,14 @@
 /**
  * Folder listings switched on (e.g. /wp-content/uploads/ shows every file).
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Checks\Config;
+namespace Cokama\SecurityAudit\Checks\Config;
 
-use IWorksIE\SecurityAudit\Checks\BaseCheck;
-use IWorksIE\SecurityAudit\Support\Probe;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Checks\BaseCheck;
+use Cokama\SecurityAudit\Support\Probe;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Requests the uploads folder and looks for an "Index of" page.
@@ -23,7 +23,7 @@ final class DirectoryListingCheck extends BaseCheck {
 
 	/** @return string */
 	public function label() {
-		return __( 'Folder listings', 'iworksie-security-audit' );
+		return __( 'Folder listings', 'cokama-security-audit' );
 	}
 
 	/** @return string */
@@ -33,8 +33,8 @@ final class DirectoryListingCheck extends BaseCheck {
 
 	/** @return Result */
 	public function run() {
-		$why = __( 'When folder listings are on, anyone can browse a list of every file in a folder, including private uploads, invoices and forgotten backups.', 'iworksie-security-audit' );
-		$fix = __( 'Turn off directory indexes on the server. For Apache add "Options -Indexes" to the .htaccess file in the website folder; on Nginx make sure "autoindex" is off. Your host can do this for you.', 'iworksie-security-audit' );
+		$why = __( 'When folder listings are on, anyone can browse a list of every file in a folder, including private uploads, invoices and forgotten backups.', 'cokama-security-audit' );
+		$fix = __( 'Turn off directory indexes on the server. For Apache add "Options -Indexes" to the .htaccess file in the website folder; on Nginx make sure "autoindex" is off. Your host can do this for you.', 'cokama-security-audit' );
 
 		$uploads = wp_get_upload_dir();
 		$urls    = array();
@@ -54,7 +54,7 @@ final class DirectoryListingCheck extends BaseCheck {
 			if ( Probe::is_ok( $response ) && self::is_listing( $response['body'] ) ) {
 				$listed[] = array(
 					'relative' => (string) wp_parse_url( $url, PHP_URL_PATH ),
-					'kind'     => __( 'Listing visible', 'iworksie-security-audit' ),
+					'kind'     => __( 'Listing visible', 'cokama-security-audit' ),
 				);
 			}
 		}
@@ -62,7 +62,7 @@ final class DirectoryListingCheck extends BaseCheck {
 		if ( ! empty( $listed ) ) {
 			return $this->result(
 				'recommended',
-				__( 'Folder listings are switched on: visiting a folder address shows a list of every file in it.', 'iworksie-security-audit' ),
+				__( 'Folder listings are switched on: visiting a folder address shows a list of every file in it.', 'cokama-security-audit' ),
 				$why,
 				$fix,
 				array( 'matches' => $listed )
@@ -73,14 +73,14 @@ final class DirectoryListingCheck extends BaseCheck {
 				'info',
 				sprintf(
 					/* translators: %s: error message */
-					__( 'Could not test: the site could not request its own pages (%s).', 'iworksie-security-audit' ),
+					__( 'Could not test: the site could not request its own pages (%s).', 'cokama-security-audit' ),
 					$error
 				),
 				$why,
-				__( 'Open your uploads folder address (for example /wp-content/uploads/) in a private browser window. If you see a list of files, follow the fix below.', 'iworksie-security-audit' ) . ' ' . $fix
+				__( 'Open your uploads folder address (for example /wp-content/uploads/) in a private browser window. If you see a list of files, follow the fix below.', 'cokama-security-audit' ) . ' ' . $fix
 			);
 		}
-		return $this->result( 'good', __( 'Folder listings are switched off.', 'iworksie-security-audit' ), $why, $this->no_action() );
+		return $this->result( 'good', __( 'Folder listings are switched off.', 'cokama-security-audit' ), $why, $this->no_action() );
 	}
 
 	/**

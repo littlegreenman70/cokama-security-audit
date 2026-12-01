@@ -2,16 +2,16 @@
 /**
  * File classification and download signatures.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Unit;
+namespace Cokama\SecurityAudit\Tests\Unit;
 
-use IWorksIE\SecurityAudit\Support\FileExposure;
+use Cokama\SecurityAudit\Support\FileExposure;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityAudit\Support\FileExposure
+ * @covers \Cokama\SecurityAudit\Support\FileExposure
  */
 final class FileExposureTest extends TestCase {
 

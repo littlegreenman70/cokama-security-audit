@@ -1,62 +1,62 @@
-# Copyright (C) 2026 iWorks.ie
+# Copyright (C) 2026 iWorks Ireland
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: iWorks.ie Security Audit 1.2.19\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworksie-security-audit\n"
+"Project-Id-Version: Cokama Security Audit 1.2.20\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-security-audit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T16:54:19+00:00\n"
+"POT-Creation-Date: 2026-12-01T10:05:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: iworksie-security-audit\n"
+"X-Domain: cokama-security-audit\n"
 
 #. Plugin Name of the plugin
-#: iworksie-security-audit.php
-msgid "iWorks.ie Security Audit"
+#: cokama-security-audit.php
+msgid "Cokama Security Audit"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: iworksie-security-audit.php
+#: cokama-security-audit.php
 msgid "https://iworks.ie/wp-tools/security-audit/"
 msgstr ""
 
 #. Description of the plugin
-#: iworksie-security-audit.php
+#: cokama-security-audit.php
 msgid "A read-only security audit: finds exposed backups and config files, risky settings and abandoned plugins, then explains each fix in plain English. Not a firewall, so no background load."
 msgstr ""
 
 #. Author of the plugin
-#: iworksie-security-audit.php
-msgid "iWorks.ie"
+#: cokama-security-audit.php
+msgid "iWorks Ireland"
 msgstr ""
 
 #. Author URI of the plugin
-#: iworksie-security-audit.php
+#: cokama-security-audit.php
 msgid "https://iworks.ie/"
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version
-#: iworksie-security-audit.php:47
+#: cokama-security-audit.php:47
 #, php-format
-msgid "iWorks.ie Security Audit requires PHP %1$s or higher. This site is running PHP %2$s."
+msgid "Cokama Security Audit requires PHP %1$s or higher. This site is running PHP %2$s."
 msgstr ""
 
 #. translators: 1: required WordPress version, 2: current WordPress version
-#: iworksie-security-audit.php:60
+#: cokama-security-audit.php:60
 #, php-format
-msgid "iWorks.ie Security Audit requires WordPress %1$s or higher. This site is running WordPress %2$s."
+msgid "Cokama Security Audit requires WordPress %1$s or higher. This site is running WordPress %2$s."
 msgstr ""
 
-#: iworksie-security-audit.php:71
-msgid "iWorks.ie Security Audit is missing its vendor-prefixed library. Run composer install, or install the release zip from wordpress.org."
+#: cokama-security-audit.php:71
+msgid "Cokama Security Audit is missing its vendor-prefixed library. Run composer install, or install the release zip from wordpress.org."
 msgstr ""
 
-#: iworksie-security-audit.php:101
-msgid "iWorks.ie Security Audit could not load its shared tools library."
+#: cokama-security-audit.php:101
+msgid "Cokama Security Audit could not load its shared tools library."
 msgstr ""
 
 #: src/Admin/Screens.php:43
@@ -888,7 +888,7 @@ msgid "An audit, not a firewall: runs only when you ask and never changes your s
 msgstr ""
 
 #: src/Plugin.php:97
-msgid "Want these weak spots closed for you? iWorks can fix them and keep them fixed on a yearly plan →"
+msgid "Want these weak spots closed for you? iWorks Ireland can fix them and keep them fixed on a yearly plan →"
 msgstr ""
 
 #. translators: 1: current check number, 2: total checks
@@ -943,7 +943,7 @@ msgid "Full details and fixes: %s"
 msgstr ""
 
 #: src/Support/WeeklyEmail.php:112
-msgid "You get this email because the weekly audit is switched on in iWorks Tools > Security Audit > Settings."
+msgid "You get this email because the weekly audit is switched on in Cokama Tools > Security Audit > Settings."
 msgstr ""
 
 #: src/Support/WeeklyEmail.php:113

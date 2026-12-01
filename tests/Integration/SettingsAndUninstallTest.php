@@ -2,13 +2,13 @@
 /**
  * Weekly schedule, email composition, menu and uninstall.
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Tests\Integration;
+namespace Cokama\SecurityAudit\Tests\Integration;
 
-use IWorksIE\SecurityAudit\Support\WeeklyEmail;
-use IWorksIE\SecurityAudit\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\SecurityAudit\Support\WeeklyEmail;
+use Cokama\SecurityAudit\Vendor\Cokama\Core\Checks\Result;
 use WP_UnitTestCase;
 
 /**
@@ -48,7 +48,7 @@ final class SettingsAndUninstallTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_weekly_run_does_nothing_when_switched_off() {
-		update_option( 'iwiesa_settings', array( 'weekly_email' => false ) );
+		update_option( 'cokama_sa_settings', array( 'weekly_email' => false ) );
 		reset_phpmailer_instance();
 		WeeklyEmail::run();
 		$mailer = tests_retrieve_phpmailer_instance();
@@ -59,19 +59,19 @@ final class SettingsAndUninstallTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_uninstall_removes_options_and_schedule() {
-		update_option( 'iwiesa_results', array( 'x' => 1 ) );
-		update_option( 'iwiesa_settings', array( 'weekly_email' => true ) );
-		update_option( 'iwiesa_wporg_cache', array( 'x' => 1 ) );
+		update_option( 'cokama_sa_results', array( 'x' => 1 ) );
+		update_option( 'cokama_sa_settings', array( 'weekly_email' => true ) );
+		update_option( 'cokama_sa_wporg_cache', array( 'x' => 1 ) );
 		WeeklyEmail::sync_schedule( true );
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'iworksie-security-audit/iworksie-security-audit.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'cokama-security-audit/cokama-security-audit.php' );
 		}
 		include dirname( __DIR__, 2 ) . '/uninstall.php';
 
-		$this->assertFalse( get_option( 'iwiesa_results', false ) );
-		$this->assertFalse( get_option( 'iwiesa_settings', false ) );
-		$this->assertFalse( get_option( 'iwiesa_wporg_cache', false ) );
+		$this->assertFalse( get_option( 'cokama_sa_results', false ) );
+		$this->assertFalse( get_option( 'cokama_sa_settings', false ) );
+		$this->assertFalse( get_option( 'cokama_sa_wporg_cache', false ) );
 		$this->assertFalse( wp_next_scheduled( WeeklyEmail::HOOK ) );
 	}
 }

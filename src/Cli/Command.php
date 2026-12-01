@@ -1,14 +1,14 @@
 <?php
 /**
- * WP-CLI command: wp iworksie-security audit
+ * WP-CLI command: wp cokama-security audit
  *
- * @package IWorksIE\SecurityAudit
+ * @package Cokama\SecurityAudit
  */
 
-namespace IWorksIE\SecurityAudit\Cli;
+namespace Cokama\SecurityAudit\Cli;
 
-use IWorksIE\SecurityAudit\Plugin;
-use IWorksIE\SecurityAudit\Support\ResultsCache;
+use Cokama\SecurityAudit\Plugin;
+use Cokama\SecurityAudit\Support\ResultsCache;
 
 /**
  * Run the security audit from the command line.
@@ -24,7 +24,7 @@ final class Command {
 		if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 			return;
 		}
-		\WP_CLI::add_command( 'iworksie-security', self::class );
+		\WP_CLI::add_command( 'cokama-security', self::class );
 	}
 
 	/**
