@@ -1,0 +1,26 @@
+/* Cokama Security Audit: plugin-specific tweaks on top of the shared Cokama Tools styles. */
+
+.cokama-sa-last-checked {
+	color: #50575e;
+	margin: 0 0 12px;
+}
+
+.iwt-toolbar .cokama-sa-about {
+	flex: 1 1 320px;
+	margin: 0;
+	max-width: 70ch;
+}
+
+.cokama-sa-report {
+	max-height: 520px;
+	overflow: auto;
+	white-space: pre-wrap;
+}
+
+.cokama-sa-settings {
+	max-width: 760px;
+}
+
+.cokama-sa-settings .form-table th {
+	width: 180px;
+}
