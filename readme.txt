@@ -59,7 +59,7 @@ Optional: switch on a weekly audit with one short summary email (off by default)
 
 Also available from the command line: `wp cokama-security audit`.
 
-Need a hand fixing what it finds, or a custom plugin? iWorks builds them: https://www.iworks.ie
+Need a hand fixing what it finds, or a custom plugin? iWorks builds them: https://cokama.com/contact-us
 
 = External services =
 
@@ -113,6 +113,7 @@ Yes. On multisite only super admins can run the audit.
 
 = 1.2.20 =
 * Renamed to Cokama Security Audit. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 
 = 1.2.19 =
 
@@ -122,9 +123,9 @@ Yes. On multisite only super admins can run the audit.
 == Upgrade Notice ==
 
 = 1.2.20 =
-Renamed to Cokama Security Audit. Improved file path handling and output escaping.
+Renamed to Cokama Security Audit. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =
 First release.
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/

@@ -110,7 +110,7 @@ final class WeeklyEmail {
 		);
 		$lines[] = '';
 		$lines[] = __( 'You get this email because the weekly audit is switched on in Cokama Tools > Security Audit > Settings.', 'cokama-security-audit' );
-		$lines[] = __( 'Need a hand fixing these? iWorks builds and looks after WordPress sites: https://www.iworks.ie', 'cokama-security-audit' );
+		$lines[] = __( 'Need a hand fixing these? iWorks builds and looks after WordPress sites: https://cokama.com/contact-us', 'cokama-security-audit' );
 
 		$subject = '' === $issues
 			? sprintf(
