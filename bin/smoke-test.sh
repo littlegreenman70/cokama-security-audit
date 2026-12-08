@@ -158,7 +158,7 @@ PY2
 )"
 case "$REPORT_URL" in http*) ;; *) REPORT_URL="http://localhost$REPORT_URL" ;; esac
 case "$SETTINGS_URL" in http*) ;; *) SETTINGS_URL="http://localhost$SETTINGS_URL" ;; esac
-page "$REPORT_URL" "$WORK/report.html" "Run the audit first"
+page "$REPORT_URL" "$WORK/report.html" "Send this report to your developer"
 page "$SETTINGS_URL" "$WORK/settings.html" "Weekly audit email"
 page "http://localhost/wp-admin/admin.php?page=cokama-tools" "$WORK/overview.html" "Security Audit"
 
