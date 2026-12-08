@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T12:34:17+00:00\n"
+"POT-Creation-Date: 2026-12-08T12:52:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-security-audit\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: cokama-security-audit.php
-msgid "A read-only security audit: finds exposed backups and config files, risky settings and abandoned plugins, then explains each fix in plain English. Not a firewall, so no background load."
+msgid "Read-only security audit for exposed backups, risky settings and abandoned plugins, with plain-English fixes."
 msgstr ""
 
 #. Author of the plugin

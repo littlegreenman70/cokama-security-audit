@@ -141,8 +141,25 @@ page() {
 	fi
 }
 page "http://localhost/wp-admin/admin.php?page=cokama-security-audit" "$WORK/audit.html" "Run audit again"
-page "http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=report" "$WORK/report.html" "Security Audit report"
-page "http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=settings" "$WORK/settings.html" "Weekly audit email"
+# Tab links carry a core _tab nonce; extract them from the rendered nav.
+REPORT_URL="$(python3 - "$WORK/audit.html" <<'PY2'
+import re,sys
+html=open(sys.argv[1],encoding='utf-8',errors='ignore').read()
+m=re.search(r'href="([^"]*?tab=report[^"]*)"', html)
+print((m.group(1).replace('&amp;','&')) if m else 'http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=report')
+PY2
+)"
+SETTINGS_URL="$(python3 - "$WORK/audit.html" <<'PY2'
+import re,sys
+html=open(sys.argv[1],encoding='utf-8',errors='ignore').read()
+m=re.search(r'href="([^"]*?tab=settings[^"]*)"', html)
+print((m.group(1).replace('&amp;','&')) if m else 'http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=settings')
+PY2
+)"
+case "$REPORT_URL" in http*) ;; *) REPORT_URL="http://localhost$REPORT_URL" ;; esac
+case "$SETTINGS_URL" in http*) ;; *) SETTINGS_URL="http://localhost$SETTINGS_URL" ;; esac
+page "$REPORT_URL" "$WORK/report.html" "Run the audit first"
+page "$SETTINGS_URL" "$WORK/settings.html" "Weekly audit email"
 page "http://localhost/wp-admin/admin.php?page=cokama-tools" "$WORK/overview.html" "Security Audit"
 
 NONCE="$(grep -o '"checksNonce":"[a-z0-9]*"' "$WORK/audit.html" | head -1 | cut -d'"' -f4)"
