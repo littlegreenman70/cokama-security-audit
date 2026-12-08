@@ -8,7 +8,7 @@ Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A read-only security audit. Finds exposed backups and config files, risky settings and abandoned plugins, and explains each fix in plain English.
+Read-only security audit for exposed backups, risky settings and abandoned plugins, with plain-English fixes.
 
 == Description ==
 
