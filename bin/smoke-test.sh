@@ -146,14 +146,14 @@ REPORT_URL="$(python3 - "$WORK/audit.html" <<'PY2'
 import re,sys
 html=open(sys.argv[1],encoding='utf-8',errors='ignore').read()
 m=re.search(r'href="([^"]*?tab=report[^"]*)"', html)
-print((m.group(1).replace('&amp;','&')) if m else 'http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=report')
+print((m.group(1).replace('&amp;','&').replace('&#038;','&')) if m else 'http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=report')
 PY2
 )"
 SETTINGS_URL="$(python3 - "$WORK/audit.html" <<'PY2'
 import re,sys
 html=open(sys.argv[1],encoding='utf-8',errors='ignore').read()
 m=re.search(r'href="([^"]*?tab=settings[^"]*)"', html)
-print((m.group(1).replace('&amp;','&')) if m else 'http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=settings')
+print((m.group(1).replace('&amp;','&').replace('&#038;','&')) if m else 'http://localhost/wp-admin/admin.php?page=cokama-security-audit&tab=settings')
 PY2
 )"
 case "$REPORT_URL" in http*) ;; *) REPORT_URL="http://localhost$REPORT_URL" ;; esac
