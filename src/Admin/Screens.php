@@ -161,8 +161,9 @@ final class Screens {
 		$settings = Settings::get();
 		$next     = wp_next_scheduled( WeeklyEmail::HOOK );
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag after our own redirect.
-		if ( isset( $_GET['updated'] ) ) {
+		if ( isset( $_GET['updated'], $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_sa_updated' )
+			&& '1' === sanitize_text_field( wp_unslash( (string) $_GET['updated'] ) ) ) {
 			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Settings saved.', 'cokama-security-audit' ) . '</p></div>';
 		}
 

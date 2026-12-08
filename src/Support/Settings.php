@@ -87,13 +87,16 @@ final class Settings {
 		WeeklyEmail::sync_schedule( $settings['weekly_email'] );
 
 		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'cokama-security-audit',
-					'tab'     => 'settings',
-					'updated' => '1',
+			wp_nonce_url(
+				add_query_arg(
+					array(
+						'page'    => 'cokama-security-audit',
+						'tab'     => 'settings',
+						'updated' => '1',
+					),
+					admin_url( 'admin.php' )
 				),
-				admin_url( 'admin.php' )
+				'cokama_sa_updated'
 			)
 		);
 		exit;

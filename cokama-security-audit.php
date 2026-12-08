@@ -3,7 +3,7 @@
  * Plugin Name:       Cokama Security Audit
  * Plugin URI:        https://cokama.com/tools/security-audit/
  * Description:       A read-only security audit: finds exposed backups and config files, risky settings and abandoned plugins, then explains each fix in plain English. Not a firewall, so no background load.
- * Version:           1.2.20
+ * Version:           1.2.21
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_SA_VERSION', '1.2.20' );
+define( 'COKAMA_SA_VERSION', '1.2.21' );
 define( 'COKAMA_SA_FILE', __FILE__ );
 define( 'COKAMA_SA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_SA_URL', plugin_dir_url( __FILE__ ) );
