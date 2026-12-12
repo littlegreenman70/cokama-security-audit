@@ -45,12 +45,14 @@ if ( 'integration' === $cokama_sa_suite ) {
 					5
 				);
 			}
-			$ex1 = dirname( $cokama_sa_root ) . '/cokama-tools-core/examples/cokama-example-one/cokama-example-one.php';
-			$ex2 = dirname( $cokama_sa_root ) . '/cokama-tools-core/examples/cokama-example-two/cokama-example-two.php';
-			if ( is_readable( $ex1 ) ) {
+			$ex1         = dirname( $cokama_sa_root ) . '/cokama-tools-core/examples/cokama-example-one/cokama-example-one.php';
+			$ex2         = dirname( $cokama_sa_root ) . '/cokama-tools-core/examples/cokama-example-two/cokama-example-two.php';
+			$ex1_check   = dirname( $ex1 ) . '/vendor-prefixed/cokama/tools-core/src/Checks/Check.php';
+			$ex2_check   = dirname( $ex2 ) . '/vendor-prefixed/cokama/tools-core/src/Checks/Check.php';
+			if ( is_readable( $ex1 ) && is_readable( $ex1_check ) ) {
 				require $ex1;
 			}
-			if ( is_readable( $ex2 ) ) {
+			if ( is_readable( $ex2 ) && is_readable( $ex2_check ) ) {
 				require $ex2;
 			}
 		}

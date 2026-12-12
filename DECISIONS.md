@@ -38,3 +38,8 @@
 
 | 2026-11-29 | Pass `site_page_url` and `service_line` into tools-core 1.2.0 footer. | Links each plugin screen to its live iworks.ie /wp-tools/ page with UTM. |
 | 2026-11-30 | Stay on 1.2.19 after phpcs array-arrow fix | Whitespace only; Plugin Check already clean; no functional change. |
+| 2026-12-12 | Stay on 1.2.21 for Prompt 21 pre-submit | Brief: no version bump. |
+| 2026-12-12 | Probe `sslverify` true, matching Security Headers | wordpress.org expects TLS verification; drop `https_local_ssl_verify` default false and the phpcs ignore. |
+| 2026-12-12 | Split changelog 1.2.21 (sanitising + TLS) from 1.2.20 (rename) | 1.2.20 shipped the rename; 1.2.21 should list only this release. |
+| 2026-12-12 | Tested up to 7.2 | wordpress.org current major is 7.x; brief asked 7.2. Local www.iworks.new is 7.1.5. |
+| 2026-12-12 | Readme and weekly email use "iWorks Ireland" | Matches Author header and sibling plugins. |
