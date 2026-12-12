@@ -2,7 +2,7 @@
 Contributors: littlegreenman
 Tags: security, audit, hardening, backup, vulnerability
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.2.21
 License: GPLv2 or later
@@ -59,7 +59,7 @@ Optional: switch on a weekly audit with one short summary email (off by default)
 
 Also available from the command line: `wp cokama-security audit`.
 
-Need a hand fixing what it finds, or a custom plugin? iWorks builds them: https://cokama.com/contact-us
+Need a hand fixing what it finds, or a custom plugin? iWorks Ireland builds them: https://cokama.com/contact-us
 
 = External services =
 
@@ -85,6 +85,10 @@ No. It only reads settings and files and makes ordinary requests to your own sit
 = Does it replace Wordfence or another security plugin? =
 
 No, and it does not try to. Firewalls block attacks as they happen; this audit finds the weak spots that make attacks succeed. Use both.
+
+= Does it send data anywhere? =
+
+Only while an audit runs. It requests a few addresses on your own site, and it asks the WordPress.org plugin directory about plugin slugs that come from WordPress.org. It collects no analytics and sends nothing to iWorks Ireland. See External services.
 
 = Will it slow my site down? =
 
@@ -113,17 +117,22 @@ Yes. On multisite only super admins can run the audit.
 
 = 1.2.21 =
 * Stricter input sanitising and safer database queries. Readme wording.
+* Probe requests to your own site now verify TLS certificates.
+
+= 1.2.20 =
 * Renamed to Cokama Security Audit. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 
 = 1.2.19 =
-
-* Version set to 1.2.19 for wordpress.org submission.
+* Version set to 1.2.19 for WordPress.org submission.
 * First release: 22 read-only checks, report, optional weekly email, WP-CLI command.
 
 == Upgrade Notice ==
 
 = 1.2.21 =
+Stricter input sanitising and safer database queries. Probe requests now verify TLS.
+
+= 1.2.20 =
 Renamed to Cokama Security Audit. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T12:52:26+00:00\n"
+"POT-Creation-Date: 2026-12-12T20:24:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-security-audit\n"
@@ -947,7 +947,7 @@ msgid "You get this email because the weekly audit is switched on in Cokama Tool
 msgstr ""
 
 #: src/Support/WeeklyEmail.php:113
-msgid "Need a hand fixing these? iWorks builds and looks after WordPress sites: https://cokama.com/contact-us"
+msgid "Need a hand fixing these? iWorks Ireland builds and looks after WordPress sites: https://cokama.com/contact-us"
 msgstr ""
 
 #. translators: %s: site name
