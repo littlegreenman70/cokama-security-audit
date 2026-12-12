@@ -40,7 +40,7 @@ final class Probe {
 				'redirection'         => 0,
 				'limit_response_size' => self::BODY_LIMIT,
 				'cookies'             => array(),
-				'sslverify'           => (bool) apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter, same as WordPress's own loopback requests.
+				'sslverify'           => true,
 				'user-agent'          => 'Cokama Security Audit/' . ( defined( 'COKAMA_SA_VERSION' ) ? COKAMA_SA_VERSION : '1' ) . '; ' . home_url( '/' ),
 				'headers'             => array(),
 			),
