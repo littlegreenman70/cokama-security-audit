@@ -12,7 +12,7 @@ Read-only security audit for exposed backups, risky settings and abandoned plugi
 
 == Description ==
 
-Cokama Security Audit is **an audit, not a firewall**. It does nothing until you click "Run audit", so it adds no load to your site and sits happily alongside Wordfence, Solid Security or any other security plugin.
+Cokama Security Audit is **an audit, not a firewall**. It does nothing until you click "Run audit", so it adds no load to your site and works alongside any security plugin you already use.
 
 **It proves what it finds.** For files such as `wp-config.php.bak`, `.env`, `backup.zip` or a `.git` folder, the audit requests each one the way a logged-out visitor would and only marks it Critical when the real file comes back, so you are not chasing false alarms.
 
@@ -82,7 +82,7 @@ It collects no analytics and sends nothing to iWorks Ireland.
 
 No. It only reads settings and files and makes ordinary requests to your own site. It never changes settings, deletes files or blocks anyone.
 
-= Does it replace Wordfence or another security plugin? =
+= Does it replace a security plugin? =
 
 No, and it does not try to. Firewalls block attacks as they happen; this audit finds the weak spots that make attacks succeed. Use both.
 
