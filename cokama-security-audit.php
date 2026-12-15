@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Security Audit
- * Plugin URI:        https://cokama.com/tools/security-audit/
+ * Plugin URI:        https://cokama.com/plugins/security-audit/
  * Description:       Read-only security audit for exposed backups, risky settings and abandoned plugins, with plain-English fixes.
  * Version:           1.2.22
  * Requires at least: 6.5

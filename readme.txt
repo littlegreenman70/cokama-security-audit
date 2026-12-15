@@ -149,4 +149,4 @@ Renamed to Cokama Security Audit. Improved file path handling and output escapin
 = 1.2.19 =
 First release.
 
-More free plugins and help from iWorks Ireland: https://cokama.com/tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/plugins/
