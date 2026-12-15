@@ -132,10 +132,11 @@ final class Plugin {
 		wp_enqueue_script(
 			'cokama-sa-admin',
 			COKAMA_SA_URL . 'assets/js/admin.js',
-			array( 'cokama_sa-iwt-core' ),
+			array( 'cokama_sa-iwt-core', 'wp-i18n' ),
 			COKAMA_SA_VERSION,
 			true
 		);
+		wp_set_script_translations( 'cokama-sa-admin', 'cokama-security-audit', COKAMA_SA_PATH . 'languages' );
 		wp_localize_script(
 			'cokama-sa-admin',
 			'cokama_saAdmin',

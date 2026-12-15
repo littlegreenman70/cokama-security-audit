@@ -4,6 +4,10 @@
 (function () {
 	'use strict';
 
+	function __(text, domain) {
+		return window.wp && window.wp.i18n ? window.wp.i18n.__(text, domain) : text;
+	}
+
 	function post(action, data) {
 		var body = new window.FormData();
 		body.append('action', action);
@@ -77,7 +81,7 @@
 
 		cfg.checks.forEach(function (check, index) {
 			chain = chain.then(function () {
-				var label = (s.progress || 'Checking {current} of {total}…')
+				var label = (s.progress || __('Checking {current} of {total}…', 'cokama-security-audit'))
 					.replace('{current}', String(index + 1))
 					.replace('{total}', String(total));
 				setButtons(buttons, '<span class="spinner is-active" aria-hidden="true"></span> ' + escapeHtml(label), true);
@@ -85,10 +89,10 @@
 					.then(function (json) {
 						return json && json.success
 							? json.data
-							: { status: 'info', label: check.label, description: s.failed || 'This check could not run.' };
+							: { status: 'info', label: check.label, description: s.failed || __('This check could not run.', 'cokama-security-audit') };
 					})
 					.catch(function () {
-						return { status: 'info', label: check.label, description: s.failed || 'This check could not run.' };
+						return { status: 'info', label: check.label, description: s.failed || __('This check could not run.', 'cokama-security-audit') };
 					})
 					.then(function (result) {
 						result.id = check.id;

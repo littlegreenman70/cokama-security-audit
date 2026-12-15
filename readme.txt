@@ -106,6 +106,10 @@ Each finding explains how to fix it. If you would rather someone did it for you,
 
 Yes. On multisite only super admins can run the audit.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. Audit results with score, grouped by Critical, Recommended and Good.
@@ -116,6 +120,7 @@ Yes. On multisite only super admins can run the audit.
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Probe requests to your own site now verify TLS certificates.
 

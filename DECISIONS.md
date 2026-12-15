@@ -43,3 +43,11 @@
 | 2026-12-12 | Split changelog 1.2.21 (sanitising + TLS) from 1.2.20 (rename) | 1.2.20 shipped the rename; 1.2.21 should list only this release. |
 | 2026-12-12 | Tested up to 7.2 | wordpress.org current major is 7.x; brief asked 7.2. Local www.iworks.new is 7.1.5. |
 | 2026-12-12 | Readme and weekly email use "iWorks Ireland" | Matches Author header and sibling plugins. |
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Shipped draft translations for de_DE, fr_FR, es_ES, it_IT and nl_NL; Irish (ga_IE) excluded for v1. Every .po header carries `X-Generator: Cokama draft` and a translator comment asking for a native speaker review.
+- Core text domain is the literal `cokama-tools-core` in `cokama-tools-core` source; the build/Strauss post-step rewrites it to the plugin slug in bundled `vendor-prefixed`, so the plugin POT includes core strings and core strings translate under the plugin domain.
+- Free wordpress.org plugins do not call `load_plugin_textdomain()`; `Domain Path: /languages` is kept. JavaScript uses `wp.i18n`, `wp_set_script_translations()` and `wp i18n make-json --no-purge`.
+- `bin/check-i18n.sh` skips `build/` artifacts so prebuilt bundles are not scanned as source.
+- Version stays 1.2.21, Stable tag unchanged. No zip built or replaced, no SVN commit and no wordpress.org submission in this prompt.

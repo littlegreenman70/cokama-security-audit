@@ -48,3 +48,11 @@
 - [x] Tested up to 7.2; publisher name iWorks Ireland; FAQ on outbound requests; changelog split 1.2.21 / 1.2.20 / 1.2.19
 - [x] Probe `sslverify` true; unit test; CI runs `bin/check-suppressions.sh`
 - [x] Version remains 1.2.21. PR not merged.
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Every PHP, JS and user-facing literal wrapped with gettext functions using the literal `cokama-security-audit` domain, with `/* translators: */` comments and numbered placeholders where needed.
+- `languages/cokama-security-audit.pot` regenerated after the core domain rewrite so it includes bundled core strings.
+- Draft `de_DE`, `fr_FR`, `es_ES`, `it_IT`, `nl_NL` `.po`, `.mo` and JS `.json` files added; `bin/build-i18n.sh` and `bin/build.php` include `languages/` in builds.
+- `bin/check-i18n.sh` added and wired into CI; readme changelog and translate.wordpress.org FAQ entry added under 1.2.21.
+- Translation proof PHPUnit integration test added; quick targeted run passed. Next: nightly review (full PHPUnit, Playwright, screenshots, local smoke, Plugin Check, zip build, CI checks).
