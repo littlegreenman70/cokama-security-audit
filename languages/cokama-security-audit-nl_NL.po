@@ -1,0 +1,1756 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Security Audit 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-security-audit\n"
+"POT-Creation-Date: 2026-12-15T18:05:55+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-security-audit\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-security-audit.php
+msgid "Cokama Security Audit"
+msgstr "Cokama Security Audit"
+
+#. Plugin URI of the plugin
+#: cokama-security-audit.php
+msgid "https://cokama.com/tools/security-audit/"
+msgstr "https://cokama.com/tools/security-audit/"
+
+#. Description of the plugin
+#: cokama-security-audit.php
+msgid ""
+"Read-only security audit for exposed backups, risky settings and abandoned "
+"plugins, with plain-English fixes."
+msgstr ""
+"Alleen-lezen beveiligingsaudit voor blootgestelde back-ups, riskante "
+"instellingen en verlaten plug-ins, met eenvoudige en Engelse fixes."
+
+#. Author of the plugin
+#: cokama-security-audit.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-security-audit.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-security-audit.php:47
+#, php-format
+msgid ""
+"Cokama Security Audit requires PHP %1$s or higher. This site is running PHP "
+"%2$s."
+msgstr ""
+"Cokama Security Audit vereist PHP %1$s of hoger. Deze site draait PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-security-audit.php:60
+#, php-format
+msgid ""
+"Cokama Security Audit requires WordPress %1$s or higher. This site is "
+"running WordPress %2$s."
+msgstr ""
+"Cokama Security Audit vereist WordPress %1$s of hoger. Deze site draait "
+"WordPress %2$s."
+
+#: cokama-security-audit.php:71
+msgid ""
+"Cokama Security Audit is missing its vendor-prefixed library. Run composer "
+"install, or install the release zip from wordpress.org."
+msgstr ""
+"Cokama Security Audit mist zijn door leveranciers vooraf vastgelegde "
+"bibliotheek. Voer componist installeren, of installeer de release zip van "
+"wordpress.org."
+
+#: cokama-security-audit.php:101
+msgid "Cokama Security Audit could not load its shared tools library."
+msgstr ""
+"Cokama Security Audit kon zijn gedeelde gereedschapsbibliotheek niet laden."
+
+#: src/Admin/Screens.php:43
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Sorry, u mag deze pagina niet openen."
+
+#: src/Admin/Screens.php:52
+msgid "Audit"
+msgstr "Audit"
+
+#: src/Admin/Screens.php:53
+msgid "Report"
+msgstr "Rapport"
+
+#: src/Admin/Screens.php:54
+msgid "Settings"
+msgstr "Instellingen"
+
+#: src/Admin/Screens.php:79
+msgid ""
+"The audit runs only when you click the button. It reads your settings and "
+"files, requests a few addresses on your own site the way a logged-out "
+"visitor would, and looks up your plugins on WordPress.org. It never changes "
+"anything."
+msgstr ""
+"De audit draait alleen als u op de knop klikt. Het leest uw instellingen en "
+"bestanden, vraagt een paar adressen op uw eigen site op de manier waarop een"
+" ingelogde bezoeker zou, en zoekt uw plugins op WordPress.org. Het verandert"
+" nooit iets."
+
+#: src/Admin/Screens.php:86
+msgid "Run your first security audit"
+msgstr "Voer je eerste beveiligingsaudit uit"
+
+#: src/Admin/Screens.php:88 src/Plugin.php:149
+msgid "Run audit"
+msgstr "Audit uitvoeren"
+
+#: src/Admin/Screens.php:93 src/Admin/Screens.php:116
+msgid "Security audit results"
+msgstr "Resultaten van de veiligheidsaudit"
+
+#: src/Admin/Screens.php:110
+msgid "Run audit again"
+msgstr "Controle opnieuw uitvoeren"
+
+#: src/Admin/Screens.php:143
+msgid ""
+"Run the audit first, then come back here to copy or download the report."
+msgstr ""
+"Voer eerst de audit uit en kom dan terug om het rapport te kopiëren of te "
+"downloaden."
+
+#: src/Admin/Screens.php:149
+msgid ""
+"Send this report to your developer or host. It lists file names and plugin "
+"names, but never passwords, keys or salts. Treat it as private: it describes"
+" weak spots in your site."
+msgstr ""
+"Stuur dit rapport naar uw ontwikkelaar of host. Het bevat bestandsnamen en "
+"plugin namen, maar nooit wachtwoorden, sleutels of zouten. Behandel het als "
+"privé: het beschrijft zwakke plekken in uw site."
+
+#: src/Admin/Screens.php:167
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+#: src/Admin/Screens.php:173
+msgid "Weekly audit email"
+msgstr "Wekelijkse audit e-mail"
+
+#: src/Admin/Screens.php:174
+msgid ""
+"Off by default. When on, WordPress runs the audit once a week in the "
+"background and sends one short summary email. Nothing else runs in the "
+"background."
+msgstr ""
+"Standaard uit. Als WordPress eenmaal per week op de achtergrond de audit "
+"uitvoert en één korte samenvattingsmail verstuurt. Niets anders loopt op de "
+"achtergrond."
+
+#: src/Admin/Screens.php:177
+msgid "Weekly email"
+msgstr "Wekelijkse e-mail"
+
+#: src/Admin/Screens.php:178
+msgid "Run the audit weekly and email me a summary"
+msgstr "Voer de audit wekelijks en e-mail me een samenvatting"
+
+#. translators: %s: date and time
+#: src/Admin/Screens.php:183
+#, php-format
+msgid "Next run: %s"
+msgstr "Volgende run: %s"
+
+#: src/Admin/Screens.php:190
+msgid "Only when needed"
+msgstr "Alleen wanneer nodig"
+
+#: src/Admin/Screens.php:191
+msgid "Only send the email when something is Critical or Recommended"
+msgstr "Stuur de e-mail alleen als er iets kritisch of aanbevolen is"
+
+#: src/Admin/Screens.php:194
+msgid "Send to"
+msgstr "Verzenden naar"
+
+#: src/Admin/Screens.php:196
+msgid "Leave empty to use the site admin email address."
+msgstr "Laat leeg om de site admin e-mailadres te gebruiken."
+
+#: src/Admin/Screens.php:200
+msgid "Save settings"
+msgstr "Instellingen opslaan"
+
+#: src/Checks/Access/AdminUsernameCheck.php:27
+msgid "Administrator usernames"
+msgstr "Gebruikersnamen van de beheerder"
+
+#: src/Checks/Access/AdminUsernameCheck.php:52
+msgid ""
+"Bots try thousands of passwords against usernames like \"admin\" every day. "
+"A guessable username means they only have to find the password."
+msgstr ""
+"Bots proberen duizenden wachtwoorden tegen gebruikersnamen zoals \"admin\" "
+"elke dag. Een denkbare gebruikersnaam betekent dat ze alleen het wachtwoord "
+"hoeven te vinden."
+
+#: src/Checks/Access/AdminUsernameCheck.php:53
+msgid "View administrators"
+msgstr "Beheerders weergeven"
+
+#: src/Checks/Access/AdminUsernameCheck.php:61
+msgid "Administrator"
+msgstr "Beheerder"
+
+#. translators: %d: number of accounts
+#: src/Checks/Access/AdminUsernameCheck.php:68
+#, php-format
+msgid "%d administrator has a username that is easy to guess."
+msgid_plural "%d administrators have usernames that are easy to guess."
+msgstr[0] "%d beheerder heeft een gebruikersnaam die gemakkelijk te raden is."
+msgstr[1] ""
+"%d-beheerders hebben gebruikersnamen die gemakkelijk te raden zijn."
+
+#: src/Checks/Access/AdminUsernameCheck.php:72
+msgid ""
+"Create a new administrator with a less obvious username and a strong "
+"password, log in as it, then delete the old account and choose \"Attribute "
+"all content to\" the new one. Usernames cannot be changed directly."
+msgstr ""
+"Maak een nieuwe beheerder met een minder voor de hand liggende "
+"gebruikersnaam en een sterk wachtwoord, log in als het, verwijder dan het "
+"oude account en kies \"Attribuut alle inhoud aan\" de nieuwe. "
+"Gebruikersnamen kunnen niet direct gewijzigd worden."
+
+#. translators: %d: number of administrators
+#: src/Checks/Access/AdminUsernameCheck.php:80
+#, php-format
+msgid "No guessable administrator usernames. This site has %d administrator."
+msgid_plural ""
+"No guessable administrator usernames. This site has %d administrators."
+msgstr[0] ""
+"Geen radenbare gebruikersnamen van de beheerder. Deze site heeft %d "
+"beheerder."
+msgstr[1] ""
+"Geen radenbare gebruikersnamen van de beheerder. Deze site heeft "
+"%d-beheerders."
+
+#: src/Checks/Access/AdminUsernameCheck.php:88
+msgid ""
+"Every administrator is a way in. Check that each one still needs full "
+"access, and lower the others to Editor."
+msgstr ""
+"Elke beheerder is een ingang. Controleer of elk nog steeds volledige toegang"
+" nodig heeft, en verlaag de rest naar Editor."
+
+#: src/Checks/Access/LoginProtectionCheck.php:56
+msgid "Login protection"
+msgstr "Aanmeldbeveiliging"
+
+#: src/Checks/Access/LoginProtectionCheck.php:68
+msgid ""
+"Stolen or guessed passwords are the most common way WordPress sites get "
+"taken over. Two-factor login (a code from your phone) or a limit on failed "
+"attempts stops almost all of it."
+msgstr ""
+"Gestolen of geraden wachtwoorden zijn de meest voorkomende manier WordPress "
+"sites krijgen overgenomen. Twee-factor login (een code van uw telefoon) of "
+"een limiet op mislukte pogingen stopt bijna alles."
+
+#. translators: %s: plugin names
+#: src/Checks/Access/LoginProtectionCheck.php:75
+#, php-format
+msgid ""
+"Login protection found: %s. Make sure two-factor login is switched on for "
+"every administrator."
+msgstr ""
+"Aanmeldbeveiliging gevonden: %s. Zorg ervoor dat de twee-factor login is "
+"ingeschakeld voor elke beheerder."
+
+#: src/Checks/Access/LoginProtectionCheck.php:85
+msgid ""
+"No two-factor login or login-limit plugin was found. (Protection set up at "
+"your host or in a plugin we do not recognise will not show here.)"
+msgstr ""
+"Er is geen twee-factor login of login-limit plugin gevonden. (Protection "
+"ingesteld op uw host of in een plugin die we niet herkennen zal hier niet "
+"worden weergegeven.)"
+
+#: src/Checks/Access/LoginProtectionCheck.php:87
+msgid ""
+"Install a free two-factor plugin such as \"Two Factor\" (maintained by "
+"WordPress contributors) and turn it on for every administrator. If you only "
+"want a limit on failed logins, \"Limit Login Attempts Reloaded\" is a "
+"popular free choice."
+msgstr ""
+"Installeer een gratis twee-factor plugin zoals \"Twee Factor\" (behouden "
+"door WordPress-bijdragers) en zet het aan voor elke beheerder. Als u alleen "
+"een limiet wilt bij mislukte logins, is \"Limit Login Pogingen Herladen\" "
+"een populaire vrije keuze."
+
+#: src/Checks/Access/LoginProtectionCheck.php:89
+msgid "Find a two-factor plugin"
+msgstr "Zoek een twee-factor plugin"
+
+#: src/Checks/Access/UserEnumerationCheck.php:26
+msgid "Usernames visible to visitors"
+msgstr "Gebruikersnamen zichtbaar voor bezoekers"
+
+#: src/Checks/Access/UserEnumerationCheck.php:36
+msgid ""
+"Bots collect usernames first, then try passwords against them. WordPress "
+"shows the login name of anyone who has published a post unless something "
+"hides it."
+msgstr ""
+"Bots verzamelen gebruikersnamen eerst, probeer dan wachtwoorden tegen hen. "
+"WordPress toont de login naam van iedereen die een post heeft gepubliceerd, "
+"tenzij iets het verbergt."
+
+#: src/Checks/Access/UserEnumerationCheck.php:46
+msgid "REST API"
+msgstr "REST API"
+
+#: src/Checks/Access/UserEnumerationCheck.php:58
+msgid "Author archive link"
+msgstr "Schrijfarchiefkoppeling"
+
+#. translators: %s: error message
+#: src/Checks/Access/UserEnumerationCheck.php:69
+#: src/Checks/Config/DirectoryListingCheck.php:76
+#, php-format
+msgid "Could not test: the site could not request its own pages (%s)."
+msgstr "Kon niet testen: de site kon geen eigen pagina's aanvragen (%s)."
+
+#: src/Checks/Access/UserEnumerationCheck.php:73
+msgid ""
+"In a private browser window, open /wp-json/wp/v2/users on your site. If you "
+"see usernames (\"slug\"), follow the advice below."
+msgstr ""
+"In een privé browservenster, open /wp-json/wp/v2/users op uw site. Als u "
+"gebruikersnamen (\"slug\") ziet, volg dan het onderstaande advies."
+
+#: src/Checks/Access/UserEnumerationCheck.php:87
+msgid "Logged-out visitors can see usernames on this site."
+msgstr "Aangemelde bezoekers kunnen gebruikersnamen op deze site zien."
+
+#: src/Checks/Access/UserEnumerationCheck.php:89
+msgid ""
+"This is not a hole on its own, but it makes password guessing easier. Use "
+"strong passwords and two-factor login (see \"Login protection\"), and make "
+"sure each user's \"Display name publicly as\" is not their username. Many "
+"security plugins can also hide the users list from logged-out visitors."
+msgstr ""
+"Dit is geen hole op zich, maar het maakt password gissing makkelijker. "
+"Gebruik sterke wachtwoorden en twee-factor login (zie \"Login protection\"),"
+" en zorg ervoor dat elke gebruiker \"Display name publicly as\" is niet hun "
+"gebruikersnaam. Veel security plugins kunnen ook de gebruikerslijst "
+"verbergen voor ingelogde bezoekers."
+
+#: src/Checks/Access/UserEnumerationCheck.php:93
+msgid "Usernames are not shown to logged-out visitors."
+msgstr "Gebruikersnamen worden niet getoond aan geregistreerde bezoekers."
+
+#: src/Checks/Access/XmlRpcCheck.php:26
+msgid "XML-RPC"
+msgstr "XML-RPC"
+
+#: src/Checks/Access/XmlRpcCheck.php:36
+msgid ""
+"xmlrpc.php is an old remote-publishing interface. Bots use it to try "
+"hundreds of passwords in a single request, which gets past many login "
+"limiters. Most sites no longer need it (the Jetpack plugin and some mobile "
+"apps are the main exceptions)."
+msgstr ""
+"xmlrpc.php is een oude interface voor op afstand publiceren. Bots gebruiken "
+"het om honderden wachtwoorden te proberen in een enkele aanvraag, die "
+"voorbij vele login limiters komt. De meeste sites hebben het niet meer nodig"
+" (de Jetpack plugin en sommige mobiele apps zijn de belangrijkste "
+"uitzonderingen)."
+
+#: src/Checks/Access/XmlRpcCheck.php:37
+msgid ""
+"If you do not use Jetpack or a desktop/mobile publishing app, block "
+"xmlrpc.php. Most security plugins have a \"Disable XML-RPC\" switch, or your"
+" host can block it at the server."
+msgstr ""
+"Als u geen Jetpack of een desktop/mobile publishing-app gebruikt, blokkeer "
+"dan xmlrpc.php. De meeste beveiligingsplugins hebben een \"XML-RPC\" switch,"
+" of uw host kan het blokkeren op de server."
+
+#: src/Checks/Access/XmlRpcCheck.php:40
+msgid "XML-RPC logins are switched off by a plugin or theme."
+msgstr "XML-RPC-logins worden uitgeschakeld door een plugin of thema."
+
+#. translators: %s: error message
+#: src/Checks/Access/XmlRpcCheck.php:58
+#, php-format
+msgid ""
+"XML-RPC is switched on in WordPress, but we could not test whether the "
+"server blocks it (%s)."
+msgstr ""
+"XML-RPC is ingeschakeld in WordPress, maar we konden niet testen of de "
+"server het blokkeert (%s)."
+
+#: src/Checks/Access/XmlRpcCheck.php:70
+msgid ""
+"xmlrpc.php is open and accepts many login attempts in one request "
+"(system.multicall)."
+msgstr ""
+"xmlrpc.php is open en accepteert veel inlogpogingen in één verzoek "
+"(system.multicall)."
+
+#: src/Checks/Access/XmlRpcCheck.php:71
+msgid "xmlrpc.php is open to the public."
+msgstr "xmlrpc.php is toegankelijk voor het publiek."
+
+#: src/Checks/Access/XmlRpcCheck.php:77
+msgid "xmlrpc.php is blocked at the server."
+msgstr "xmlrpc.php wordt geblokkeerd op de server."
+
+#: src/Checks/BaseCheck.php:54
+msgid "No action needed."
+msgstr "Geen actie nodig."
+
+#: src/Checks/Config/AutoUpdatesCheck.php:25
+msgid "Automatic security releases"
+msgstr "Automatische beveiligingsvrijgave"
+
+#: src/Checks/Config/AutoUpdatesCheck.php:35
+msgid ""
+"WordPress ships urgent security fixes as small automatic updates (for "
+"example 6.8.1 to 6.8.2). With them blocked, a known hole stays open until "
+"someone updates by hand."
+msgstr ""
+"WordPress schepen dringende beveiliging herstelt als kleine automatische "
+"updates (bijvoorbeeld 6.8.1 tot 6.8.2). Als ze geblokkeerd zijn, blijft er "
+"een bekend gat open tot iemand met de hand update."
+
+#: src/Checks/Config/AutoUpdatesCheck.php:36
+msgid ""
+"Remove AUTOMATIC_UPDATER_DISABLED from wp-config.php, and set "
+"WP_AUTO_UPDATE_CORE to 'minor' or true rather than false. If your host "
+"manages updates for you, you can ignore this."
+msgstr ""
+"Verwijder AUTOMATIC_UPDATER_DISABLED van wp-config.php, en stel "
+"WP_AUTO_UPDATE_CORE in op 'minor' of 'true' in plaats van vals. Als uw host "
+"updates voor u beheert, kunt u dit negeren."
+
+#: src/Checks/Config/AutoUpdatesCheck.php:46
+msgid "Automatic security releases for WordPress are switched off."
+msgstr "Automatische beveiligingsvrijgaven voor WordPress zijn uitgeschakeld."
+
+#: src/Checks/Config/AutoUpdatesCheck.php:51
+msgid "WordPress will install security releases automatically."
+msgstr "WordPress zal security releases automatisch installeren."
+
+#: src/Checks/Config/DebugDisplayCheck.php:25
+msgid "Error messages shown to visitors"
+msgstr "Foutmeldingen aan bezoekers tonen"
+
+#: src/Checks/Config/DebugDisplayCheck.php:41
+msgid ""
+"PHP errors show file paths, plugin names and sometimes database details to "
+"anyone who triggers them. Attackers use this to find weak spots."
+msgstr ""
+"PHP fouten tonen bestandspaden, plugin namen en soms database details aan "
+"iedereen die ze activeert. Aanvallers gebruiken dit om zwakke plekken te "
+"vinden."
+
+#: src/Checks/Config/DebugDisplayCheck.php:42
+msgid ""
+"In wp-config.php set define( 'WP_DEBUG', false ); or keep debugging on but "
+"hidden with define( 'WP_DEBUG_DISPLAY', false ); and @ini_set( "
+"'display_errors', 0 );"
+msgstr ""
+"In wp-config.php set definition( 'WP_DEBUG', false ); of blijf debuggen op "
+"maar verborgen met definition( 'WP_DEBUG_DISPLAY', false); en @ini_set( "
+"'display_errors', 0);"
+
+#: src/Checks/Config/DebugDisplayCheck.php:53
+msgid ""
+"WP_DEBUG is on and errors are printed on the page for every visitor to see."
+msgstr ""
+"WP_DEBUG is ingeschakeld en fouten worden op de pagina afgedrukt voor elke "
+"bezoeker om te zien."
+
+#: src/Checks/Config/DebugDisplayCheck.php:54
+msgid ""
+"PHP is set to show errors on the page (display_errors is on). Warnings will "
+"be visible to visitors."
+msgstr ""
+"PHP is ingesteld om fouten op de pagina te tonen (display_errors is "
+"ingeschakeld). Waarschuwingen zullen zichtbaar zijn voor bezoekers."
+
+#: src/Checks/Config/DebugDisplayCheck.php:56
+msgid ""
+"This site is marked as a local or development copy, so this is fine here. "
+"Make sure it is off on the live site."
+msgstr ""
+"Deze site is gemarkeerd als een lokale of ontwikkeling kopie, dus dit is "
+"prima hier. Zorg ervoor dat het uit is op de live site."
+
+#: src/Checks/Config/DebugDisplayCheck.php:64
+msgid ""
+"Errors are hidden from visitors, but the debug log is written inside the "
+"website folder (wp-content/debug.log by default), where it can be "
+"downloaded."
+msgstr ""
+"Fouten worden verborgen voor bezoekers, maar de debug log is geschreven in "
+"de website map (wp-content/debug.log standaard), waar het kan worden "
+"gedownload."
+
+#: src/Checks/Config/DebugDisplayCheck.php:66
+msgid ""
+"Point the log outside the website folder, for example define( "
+"'WP_DEBUG_LOG', '/home/you/logs/wp-debug.log' ); or turn it off when you are"
+" not debugging."
+msgstr ""
+"Wijs het logboek aan buiten de websitemap, bijvoorbeeld definieer( "
+"'WP_DEBUG_LOG', '/home/you/logs/wp-debug.log'); of zet het uit als je niet "
+"debugt."
+
+#: src/Checks/Config/DebugDisplayCheck.php:71
+msgid "Errors are not shown to visitors."
+msgstr "Fouten worden niet getoond aan bezoekers."
+
+#: src/Checks/Config/DirectoryListingCheck.php:26
+msgid "Folder listings"
+msgstr "Maplijsten"
+
+#: src/Checks/Config/DirectoryListingCheck.php:36
+msgid ""
+"When folder listings are on, anyone can browse a list of every file in a "
+"folder, including private uploads, invoices and forgotten backups."
+msgstr ""
+"Wanneer er maplijsten worden aangevinkt, kan iedereen door een lijst "
+"bladeren van elk bestand in een map, inclusief privé-uploads, facturen en "
+"vergeten back-ups."
+
+#: src/Checks/Config/DirectoryListingCheck.php:37
+msgid ""
+"Turn off directory indexes on the server. For Apache add \"Options "
+"-Indexes\" to the .htaccess file in the website folder; on Nginx make sure "
+"\"autoindex\" is off. Your host can do this for you."
+msgstr ""
+"Mapindexen uitschakelen op de server. Voor Apache voeg \"Options -Indexes\" "
+"toe aan het .htaccess bestand in de websitemap; op Nginx zorg ervoor dat "
+"\"autoindex\" is uitgeschakeld. Je gastheer kan dit voor je doen."
+
+#: src/Checks/Config/DirectoryListingCheck.php:57
+msgid "Listing visible"
+msgstr "Zichtbaar tonen"
+
+#: src/Checks/Config/DirectoryListingCheck.php:65
+msgid ""
+"Folder listings are switched on: visiting a folder address shows a list of "
+"every file in it."
+msgstr ""
+"Maplijsten worden ingeschakeld: een bezoek aan een mapadres toont een lijst "
+"van elk bestand in het."
+
+#: src/Checks/Config/DirectoryListingCheck.php:80
+msgid ""
+"Open your uploads folder address (for example /wp-content/uploads/) in a "
+"private browser window. If you see a list of files, follow the fix below."
+msgstr ""
+"Open uw mapadres voor uploads (bijvoorbeeld /wp-content/uploads/) in een "
+"privé-browservenster. Als u een lijst met bestanden ziet, volg dan de "
+"onderstaande fix."
+
+#: src/Checks/Config/DirectoryListingCheck.php:83
+msgid "Folder listings are switched off."
+msgstr "Maplijsten zijn uitgeschakeld."
+
+#: src/Checks/Config/FileEditorCheck.php:25
+msgid "Plugin and theme code editor"
+msgstr "Plugin- en themacode-editor"
+
+#: src/Checks/Config/FileEditorCheck.php:36
+msgid ""
+"The built-in editor lets anyone logged in as an administrator change PHP "
+"code from the browser. If one admin password is stolen, this is the quickest"
+" way to plant malware."
+msgstr ""
+"Met de ingebouwde editor kan iedereen ingelogd als beheerder PHP code "
+"wijzigen vanuit de browser. Als een beheerder wachtwoord wordt gestolen, is "
+"dit de snelste manier om malware te planten."
+
+#: src/Checks/Config/FileEditorCheck.php:39
+msgid "The code editor is switched off."
+msgstr "De code-editor is uitgeschakeld."
+
+#: src/Checks/Config/FileEditorCheck.php:43
+msgid "The plugin and theme code editor is switched on."
+msgstr "De plugin- en themacode-editor is ingeschakeld."
+
+#: src/Checks/Config/FileEditorCheck.php:45
+msgid ""
+"Add define( 'DISALLOW_FILE_EDIT', true ); to wp-config.php, above the line "
+"that says \"That's all, stop editing!\". Edit code by SFTP or Git instead."
+msgstr ""
+"Voeg definition( 'DISALLOW_FILE_EDIT', waar; aan wp-config.php, boven de "
+"regel die zegt \"Dat is alles, stop met bewerken!\" toe. Bewerk code door "
+"SFTP of Git in plaats daarvan."
+
+#: src/Checks/Config/HttpsCheck.php:25
+msgid "HTTPS"
+msgstr "HTTPS"
+
+#: src/Checks/Config/HttpsCheck.php:37
+msgid ""
+"Without HTTPS, passwords and login cookies travel unencrypted. Anyone on the"
+" same Wi-Fi or network path can read them."
+msgstr ""
+"Zonder HTTPS reizen wachtwoorden en inlogcookies ongecodeerd. Iedereen op "
+"dezelfde Wi-Fi of netwerkpad kan ze lezen."
+
+#: src/Checks/Config/HttpsCheck.php:40
+msgid "The site and admin use HTTPS."
+msgstr "De site en de beheerder gebruiken HTTPS."
+
+#: src/Checks/Config/HttpsCheck.php:42
+msgid ""
+"Ask your host for a free SSL certificate (most offer Let's Encrypt), then "
+"change both addresses under Settings > General to start with https://. Take "
+"a backup first."
+msgstr ""
+"Vraag uw host om een gratis SSL certificaat (meest aanbod Let's Encrypt), "
+"verander dan beide adressen onder Instellingen > Algemeen om te beginnen met"
+" https://. Neem eerst een back-up."
+
+#: src/Checks/Config/HttpsCheck.php:44
+msgid ""
+"This local or development copy does not use HTTPS. That is fine here, but "
+"the live site must."
+msgstr ""
+"Deze lokale of ontwikkeling kopie gebruikt geen HTTPS. Dat is prima hier, "
+"maar de live site moet."
+
+#: src/Checks/Config/HttpsCheck.php:48
+msgid "The site address does not use HTTPS, so logins are sent unencrypted."
+msgstr ""
+"Het site adres maakt geen gebruik van HTTPS, dus logins worden ongecodeerd "
+"verzonden."
+
+#: src/Checks/Config/HttpsCheck.php:52
+#: src/Checks/Config/RegistrationCheck.php:42
+msgid "Open General Settings"
+msgstr "Algemene instellingen openen"
+
+#: src/Checks/Config/RegistrationCheck.php:25
+msgid "New user sign-ups"
+msgstr "Nieuwe gebruikersaanmeldingen"
+
+#: src/Checks/Config/RegistrationCheck.php:37
+msgid ""
+"Attackers look for sites where anyone can register and get more than a basic"
+" account. A sign-up that becomes an Editor or Administrator hands over the "
+"site."
+msgstr ""
+"Aanvallers zoeken naar sites waar iedereen zich kan registreren en krijgen "
+"meer dan een basisaccount. Een aanmelding die een Editor of Administrator "
+"geeft over de site."
+
+#: src/Checks/Config/RegistrationCheck.php:45
+msgid "Anyone can register is switched off."
+msgstr "Iedereen kan zich registreren is uitgeschakeld."
+
+#. translators: %s: role name
+#: src/Checks/Config/RegistrationCheck.php:55
+#, php-format
+msgid ""
+"Anyone can register, and new users get the \"%s\" role, which can do far "
+"more than a basic account."
+msgstr ""
+"Iedereen kan zich registreren, en nieuwe gebruikers krijgen de \"%s\" rol, "
+"die veel meer kan doen dan een basisaccount."
+
+#: src/Checks/Config/RegistrationCheck.php:59
+msgid ""
+"Under Settings > General set \"New User Default Role\" to Subscriber (or "
+"Customer for shops). If nobody needs to register, untick \"Anyone can "
+"register\". Then check the user list for accounts you do not recognise."
+msgstr ""
+"Onder Instellingen > Algemene set \"Nieuwe Gebruiker Standaard Rol\" naar "
+"Abonnee (of Klant voor winkels). Als niemand zich hoeft te registreren, kies"
+" dan \"Iedereen kan zich registreren.\" Controleer vervolgens de "
+"gebruikerslijst voor accounts die u niet herkent."
+
+#. translators: %s: role name
+#: src/Checks/Config/RegistrationCheck.php:68
+#, php-format
+msgid ""
+"Anyone can register, and new users get the \"%s\" role. That is normal for "
+"shops and membership sites."
+msgstr ""
+"Iedereen kan zich registreren, en nieuwe gebruikers krijgen de \"%s\" rol. "
+"Dat is normaal voor winkels en leden sites."
+
+#: src/Checks/Config/RegistrationCheck.php:72
+msgid ""
+"If your site does not need public sign-ups, untick \"Anyone can register\" "
+"under Settings > General to cut down on spam accounts."
+msgstr ""
+"Als uw site geen publieke aanmelding nodig heeft, selecteer dan \"Iedereen "
+"kan zich registreren\" onder Instellingen > Algemeen om op spam-accounts af "
+"te knippen."
+
+#: src/Checks/Config/SecurityKeysCheck.php:27
+msgid "Security keys and salts"
+msgstr "Veiligheidssleutels en zouten"
+
+#: src/Checks/Config/SecurityKeysCheck.php:43
+msgid ""
+"These random values sign the login cookies. If they are missing, weak or the"
+" sample text, someone could forge a cookie and log in without a password."
+msgstr ""
+"Deze willekeurige waarden ondertekenen de login cookies. Als ze ontbreken, "
+"zwak of de sample tekst, kan iemand een cookie vervalsen en inloggen zonder "
+"wachtwoord."
+
+#: src/Checks/Config/SecurityKeysCheck.php:44
+msgid ""
+"Get a fresh set from https://api.wordpress.org/secret-key/1.1/salt/ and "
+"replace the eight define() lines in wp-config.php. Everyone will be logged "
+"out once, which is expected."
+msgstr ""
+"Krijg een nieuwe set van https://api.wordpress.org/secret-key/1.1/salt/ en "
+"vervang de acht define() lijnen in wp-config.php. Iedereen zal één keer "
+"uitgelogd zijn, wat verwacht wordt."
+
+#. translators: %s: list of constant names
+#: src/Checks/Config/SecurityKeysCheck.php:52
+#, php-format
+msgid "These keys still use the sample text or are too short: %s."
+msgstr ""
+"Deze toetsen gebruiken nog steeds de sample tekst of zijn te kort: %s."
+
+#. translators: %s: list of constant names
+#: src/Checks/Config/SecurityKeysCheck.php:66
+#, php-format
+msgid ""
+"These keys are missing from wp-config.php or share the same value: %s. "
+"WordPress falls back to keys stored in the database, which is weaker."
+msgstr ""
+"Deze sleutels ontbreken in wp-config.php of delen dezelfde waarde: %s. "
+"WordPress valt terug naar sleutels opgeslagen in de database, die zwakker "
+"is."
+
+#: src/Checks/Config/SecurityKeysCheck.php:74
+msgid "All eight keys and salts are set, long and unique."
+msgstr "Alle acht sleutels en zouten zijn gezet, lang en uniek."
+
+#. translators: %d: number of files
+#: src/Checks/Exposure/AbstractExposureCheck.php:62
+#, php-format
+msgid ""
+"%d item below can be downloaded by anyone who knows its address. We "
+"requested it as a logged-out visitor and got the real content back."
+msgid_plural ""
+"%d items below can be downloaded by anyone who knows their address. We "
+"requested them as a logged-out visitor and got the real content back."
+msgstr[0] ""
+"%d-item hieronder kan worden gedownload door iedereen die het adres kent. We"
+" vroegen het als een uitgelogde bezoeker en kregen de echte inhoud terug."
+msgstr[1] ""
+"%d items hieronder kunnen worden gedownload door iedereen die hun adres "
+"kent. We vroegen hen als een ingelogde bezoeker en kregen de echte inhoud "
+"terug."
+
+#: src/Checks/Exposure/AbstractExposureCheck.php:72
+msgid "Downloadable"
+msgstr "Downloadbaar"
+
+#: src/Checks/Exposure/AbstractExposureCheck.php:78
+msgid "On the server, blocked from download"
+msgstr "Op de server, geblokkeerd van download"
+
+#: src/Checks/Exposure/AbstractExposureCheck.php:79
+msgid "On the server, could not test"
+msgstr "Op de server kon niet worden getest"
+
+#: src/Checks/Exposure/AbstractExposureCheck.php:81
+msgid ""
+"These files are on the server but could not be downloaded when we tried. "
+"They are safe for now, but a server change (new host, lost .htaccess rule) "
+"could expose them."
+msgstr ""
+"Deze bestanden zijn op de server, maar konden niet worden gedownload toen we"
+" het probeerden. Ze zijn veilig voor nu, maar een server verandering (nieuwe"
+" host, verloren .htaccess regel) kan hen bloot."
+
+#: src/Checks/Exposure/AbstractExposureCheck.php:83
+msgid ""
+"These files are on the server. Some could not be tested because the site "
+"could not request its own pages, or the audit ran out of time."
+msgstr ""
+"Deze bestanden staan op de server. Sommigen konden niet worden getest omdat "
+"de site geen eigen pagina's kon aanvragen, of de controle liep op tijd."
+
+#. translators: %s: error message
+#: src/Checks/Exposure/AbstractExposureCheck.php:87
+#, php-format
+msgid "Error: %s"
+msgstr "Fout: %s"
+
+#: src/Checks/Exposure/AbstractExposureCheck.php:96
+msgid ""
+"Move these files out of the website folder (or delete them once you are sure"
+" they are not needed). Keep backups somewhere private, such as your computer"
+" or cloud storage."
+msgstr ""
+"Verplaats deze bestanden uit de websitemap (of verwijder ze zodra u zeker "
+"bent dat ze niet nodig zijn). Houd back-ups ergens privé, zoals uw computer "
+"of cloudopslag."
+
+#: src/Checks/Exposure/BackupFilesCheck.php:24
+msgid "Backups and database dumps"
+msgstr "Back-ups en database dumps"
+
+#: src/Checks/Exposure/BackupFilesCheck.php:34
+msgid ""
+"No downloadable backups, archives or SQL dumps were found in the website "
+"folders."
+msgstr ""
+"Er werden geen back-ups, archieven of SQL-dumps gevonden in de "
+"websitemappen."
+
+#: src/Checks/Exposure/BackupFilesCheck.php:39
+msgid ""
+"Bots constantly try names like backup.zip and database.sql. A downloadable "
+"backup contains your whole site: customer details, password hashes and the "
+"database password."
+msgstr ""
+"Bots proberen voortdurend namen zoals backup.zip en database.sql. Een "
+"downloadbare back-up bevat uw hele site: klantgegevens, wachtwoord hashes en"
+" het database wachtwoord."
+
+#: src/Checks/Exposure/BackupFilesCheck.php:44
+msgid ""
+"Move these files off the web server, or at least out of the website folder. "
+"If a backup plugin made them, change its settings so it stores backups in "
+"cloud storage or a protected folder."
+msgstr ""
+"Verwijder deze bestanden van de webserver, of tenminste uit de websitemap. "
+"Als een back-up plugin gemaakt, wijzigen van de instellingen, zodat het "
+"reservekopieën in de cloud opslag of een beschermde map opslaat."
+
+#: src/Checks/Exposure/LogFilesCheck.php:24
+msgid "Log files"
+msgstr "Logbestanden"
+
+#: src/Checks/Exposure/LogFilesCheck.php:34
+msgid ""
+"No debug.log, error_log or other log files were found in the website "
+"folders."
+msgstr ""
+"Geen debug.log, error_log of andere logbestanden werden gevonden in de "
+"websitemappen."
+
+#: src/Checks/Exposure/LogFilesCheck.php:39
+msgid ""
+"wp-content/debug.log is public by default. Logs reveal server paths, plugin "
+"names and sometimes email addresses or form data, which helps attackers."
+msgstr ""
+"wp-content/debug.log is standaard openbaar. Logs onthullen serverpaden, "
+"plugin namen en soms e-mailadressen of vormgegevens, die aanvallers helpt."
+
+#: src/Checks/Exposure/LogFilesCheck.php:44
+msgid ""
+"Delete the log files. If you need debug logging, set WP_DEBUG_LOG in wp-"
+"config.php to a path outside the website folder, for example define( "
+"'WP_DEBUG_LOG', '/home/you/logs/wp-debug.log' );"
+msgstr ""
+"Verwijder de logbestanden. Als je debugloggen nodig hebt, stel WP_DEBUG_LOG "
+"in wp-config.php in op een pad buiten de websitemap, bijvoorbeeld definieer("
+" 'WP_DEBUG_LOG', '/home/you/logs/wp-debug.log');"
+
+#: src/Checks/Exposure/SecretFilesCheck.php:24
+msgid "Config and password files"
+msgstr "Configureren en wachtwoordbestanden"
+
+#: src/Checks/Exposure/SecretFilesCheck.php:34
+msgid ""
+"No copies of wp-config.php, .env, .htpasswd or phpinfo pages were found in "
+"the website folders."
+msgstr ""
+"Er zijn geen kopieën van wp-config.php, .env, .htpasswd of phpinfo pagina's "
+"gevonden in de websitemappen."
+
+#: src/Checks/Exposure/SecretFilesCheck.php:39
+msgid ""
+"A copy such as wp-config.php.bak is sent as plain text instead of being run,"
+" so it hands over your database password and secret keys. A phpinfo page "
+"shows server paths and settings attackers use to plan an attack."
+msgstr ""
+"Een kopie zoals wp-config.php.bak wordt verzonden als platte tekst in plaats"
+" van uitgevoerd, dus het geeft uw database wachtwoord en geheime sleutels. "
+"Een phpinfo pagina toont server paden en instellingen aanvallers gebruiken "
+"om een aanval te plannen."
+
+#: src/Checks/Exposure/SecretFilesCheck.php:44
+msgid ""
+"Delete these files from the server today (download a copy first if you need "
+"one). Then change your database password and generate new security keys in "
+"wp-config.php, because the old ones may already have been copied."
+msgstr ""
+"Verwijder deze bestanden van de server vandaag (download eerst een kopie als"
+" je er een nodig hebt). Wijzig dan uw database wachtwoord en het genereren "
+"van nieuwe beveiligingssleutels in wp-config.php, omdat de oude misschien al"
+" zijn gekopieerd."
+
+#: src/Checks/Exposure/VersionControlCheck.php:24
+msgid "Git and SVN folders"
+msgstr "Git- en SVN-mappen"
+
+#: src/Checks/Exposure/VersionControlCheck.php:34
+msgid "No .git, .svn or .hg folders were found in the website folders."
+msgstr "Geen .git, .svn of .hg mappen werden gevonden in de website mappen."
+
+#: src/Checks/Exposure/VersionControlCheck.php:39
+msgid ""
+"Free tools can rebuild your entire code history from a public .git folder, "
+"including any passwords or API keys that were ever committed."
+msgstr ""
+"Gratis tools kunnen uw hele codegeschiedenis opnieuw opbouwen vanuit een "
+"publieke .git map, inclusief alle wachtwoorden of API sleutels die ooit "
+"werden vastgelegd."
+
+#: src/Checks/Exposure/VersionControlCheck.php:44
+msgid ""
+"Ask your developer to deploy without the .git folder, or block it in the "
+"server configuration (for Apache: RedirectMatch 404 /\\.git). Change any "
+"passwords that were ever stored in the code."
+msgstr ""
+"Vraag uw ontwikkelaar om te implementeren zonder de .git map, of blokkeer "
+"het in de server configuratie (voor Apache: RedirectMatch 404 /\\.git). "
+"Verander alle wachtwoorden die ooit in de code zijn opgeslagen."
+
+#: src/Checks/Server/FilePermissionsCheck.php:26
+msgid "File permissions"
+msgstr "Bestandsrechten"
+
+#: src/Checks/Server/FilePermissionsCheck.php:36
+msgid ""
+"A file that is \"world-writable\" (permission 777 or 666) can be changed by "
+"any account or script on the server. On shared hosting that can include "
+"other customers' hacked sites."
+msgstr ""
+"Een bestand dat \"world-writable\" is (permission 777 of 666) kan door elk "
+"account of script op de server worden gewijzigd. Op shared hosting die "
+"andere gehackte sites van klanten kan bevatten."
+
+#: src/Checks/Server/FilePermissionsCheck.php:39
+msgid "This server runs Windows, where these permission checks do not apply."
+msgstr ""
+"Deze server draait Windows, waar deze toestemmingscontroles niet van "
+"toepassing zijn."
+
+#: src/Checks/Server/FilePermissionsCheck.php:73
+msgid ""
+"Some important files or folders can be changed by anyone on the server."
+msgstr ""
+"Sommige belangrijke bestanden of mappen kunnen door iedereen op de server "
+"worden gewijzigd."
+
+#: src/Checks/Server/FilePermissionsCheck.php:75
+msgid ""
+"Ask your host (or use your file manager) to set folders to 755 and files to "
+"644; wp-config.php can be 640 or 600. Never use 777."
+msgstr ""
+"Vraag uw host (of gebruik uw bestandsbeheerder) om mappen in te stellen op "
+"755 en bestanden op 644; wp-config.php kan 640 of 600 zijn. Gebruik nooit "
+"777."
+
+#: src/Checks/Server/FilePermissionsCheck.php:79
+msgid ""
+"wp-config.php, .htaccess and the main WordPress folders are not world-"
+"writable."
+msgstr ""
+"wp-config.php, .htaccess en de belangrijkste WordPress-mappen zijn niet "
+"wereldwijd te schrijven."
+
+#: src/Checks/Server/SecurityHeadersCheck.php:26
+msgid "Security headers"
+msgstr "Beveiligingsheaders"
+
+#: src/Checks/Server/SecurityHeadersCheck.php:36
+msgid ""
+"Security headers are instructions your server sends to browsers: always use "
+"HTTPS, do not let other sites put this site in a frame (clickjacking), and "
+"so on. They are a cheap second line of defence."
+msgstr ""
+"Beveiligingsheaders zijn instructies die uw server naar browsers stuurt: "
+"gebruik altijd HTTPS, laat andere sites deze site niet in een frame plaatsen"
+" (klik jacking), enzovoort. Ze zijn een goedkope tweede verdedigingslinie."
+
+#: src/Checks/Server/SecurityHeadersCheck.php:37
+msgid ""
+"Ask your host or developer to add the missing headers at the server or CDN "
+"(Cloudflare can add most of them in a few clicks). Test the result at "
+"securityheaders.com."
+msgstr ""
+"Vraag uw host of ontwikkelaar om de ontbrekende headers op de server of CDN "
+"toe te voegen (Cloudflare kan de meeste van hen in een paar klikken "
+"toevoegen). Test het resultaat op securityheaders.com."
+
+#. translators: %s: error message
+#: src/Checks/Server/SecurityHeadersCheck.php:45
+#, php-format
+msgid "Could not test: the site could not request its own home page (%s)."
+msgstr "Kon niet testen: de site kon geen eigen startpagina aanvragen (%s)."
+
+#: src/Checks/Server/SecurityHeadersCheck.php:67
+msgid "Reveals software version"
+msgstr "Onthult softwareversie"
+
+#: src/Checks/Server/SecurityHeadersCheck.php:72
+msgid "The main security headers are in place."
+msgstr "De hoofdbeveiligers zijn op hun plaats."
+
+#: src/Checks/Server/SecurityHeadersCheck.php:77
+msgid ""
+"The security headers are in place, but the server announces its software "
+"version."
+msgstr ""
+"De security headers zijn aanwezig, maar de server kondigt zijn "
+"softwareversie aan."
+
+#. translators: %d: number of headers
+#: src/Checks/Server/SecurityHeadersCheck.php:80
+#, php-format
+msgid "%d recommended security header is missing."
+msgid_plural "%d recommended security headers are missing."
+msgstr[0] "%d aanbevolen beveiligingskop ontbreekt."
+msgstr[1] "%d aanbevolen beveiligingsheaders ontbreken."
+
+#: src/Checks/Server/SecurityHeadersCheck.php:84
+msgid ""
+"To hide the version, set expose_php = Off in php.ini (or ask your host)."
+msgstr ""
+"Om de versie te verbergen, stel expose_php = Uit in php.ini (of vraag het "
+"aan uw host)."
+
+#: src/Checks/Server/SecurityHeadersCheck.php:99
+msgid "Forces HTTPS on return visits"
+msgstr "Forceert HTTPS bij terugkeerbezoeken"
+
+#: src/Checks/Server/SecurityHeadersCheck.php:102
+msgid "Stops browsers guessing file types"
+msgstr "Stopt browsers met het raden van bestandstypen"
+
+#: src/Checks/Server/SecurityHeadersCheck.php:106
+msgid "Blocks clickjacking in frames"
+msgstr "Blokkeert clickjacking in frames"
+
+#: src/Checks/Server/SecurityHeadersCheck.php:109
+msgid "Limits what other sites see about your links"
+msgstr "Beperkt wat andere sites zien over uw links"
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:31
+msgid "Closed or abandoned plugins"
+msgstr "Gesloten of verlaten plugins"
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:41
+msgid ""
+"WordPress.org closes plugins that have unfixed security problems or break "
+"its rules, and closed plugins never get another update. Plugins nobody has "
+"touched in two years are also unlikely to get a fix when a hole is found."
+msgstr ""
+"WordPress.org sluit plugins die niet vaste beveiligingsproblemen hebben of "
+"de regels ervan breken, en gesloten plugins krijgen nooit meer een update. "
+"Plugins niemand heeft aangeraakt in twee jaar zijn ook onwaarschijnlijk om "
+"een vast te krijgen wanneer een gat wordt gevonden."
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:42
+msgid ""
+"Replace each one with a maintained plugin that does the same job, then "
+"delete it. If a plugin was closed for a security issue, deal with it today."
+msgstr ""
+"Vervang elke plugin door een onderhouden plugin die hetzelfde werk doet en "
+"verwijder het dan. Als een plugin werd gesloten voor een "
+"beveiligingsprobleem, handel het vandaag."
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:48
+msgid ""
+"No plugins from WordPress.org were found to look up (or WordPress has not "
+"checked for plugin updates yet). Premium and custom plugins are not checked."
+msgstr ""
+"Er zijn geen plugins van WordPress.org gevonden om op te zoeken (of "
+"WordPress heeft nog niet gecontroleerd op plugin-updates). Premium en "
+"aangepaste plugins worden niet gecontroleerd."
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:50
+msgid ""
+"Open Dashboard > Updates and click \"Check again\", then run the audit "
+"again."
+msgstr ""
+"Open Dashboard > Updates en klik op \"Opnieuw controleren\" en voer de audit"
+" opnieuw uit."
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:76
+msgid "Closed: security issue"
+msgstr "Gesloten: veiligheidsprobleem"
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:76
+msgid "Closed on WordPress.org"
+msgstr "Gesloten op WordPress.org"
+
+#. translators: %s: human time, e.g. "3 years"
+#: src/Checks/Software/AbandonedPluginsCheck.php:85
+#, php-format
+msgid "Last updated %s ago"
+msgstr "Laatst bijgewerkt %s ago"
+
+#. translators: %d: number of plugins
+#: src/Checks/Software/AbandonedPluginsCheck.php:96
+#, php-format
+msgid ""
+"%d plugin could not be looked up this time; run the audit again to finish."
+msgid_plural ""
+"%d plugins could not be looked up this time; run the audit again to finish."
+msgstr[0] ""
+"%d plugin kon niet worden opgezocht deze keer; voer de audit opnieuw te "
+"voltooien."
+msgstr[1] ""
+"%d plugins konden deze keer niet opgezocht worden; voer de audit opnieuw uit"
+" om af te ronden."
+
+#. translators: %d: number of plugins
+#: src/Checks/Software/AbandonedPluginsCheck.php:106
+#, php-format
+msgid ""
+"%d installed plugin is closed or has not been updated in over two years."
+msgid_plural ""
+"%d installed plugins are closed or have not been updated in over two years."
+msgstr[0] ""
+"%d geïnstalleerde plugin is gesloten of is niet bijgewerkt in meer dan twee "
+"jaar."
+msgstr[1] ""
+"%d geïnstalleerde plugins zijn gesloten of zijn niet bijgewerkt in meer dan "
+"twee jaar."
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:117
+msgid "Could not reach WordPress.org to look up your plugins."
+msgstr "Kon WordPress.org niet bereiken om uw plugins op te zoeken."
+
+#: src/Checks/Software/AbandonedPluginsCheck.php:119
+msgid ""
+"Run the audit again later. If it keeps failing, your host may block outgoing"
+" requests."
+msgstr ""
+"Doe de audit later nog eens. Als het blijft falen, kan uw host uitgaande "
+"verzoeken blokkeren."
+
+#. translators: %d: number of plugins
+#: src/Checks/Software/AbandonedPluginsCheck.php:126
+#, php-format
+msgid "The %d plugin from WordPress.org is open and maintained."
+msgid_plural "All %d plugins from WordPress.org are open and maintained."
+msgstr[0] "De %d plugin van WordPress.org is open en onderhouden."
+msgstr[1] "Alle %d plugins van WordPress.org zijn open en onderhouden."
+
+#: src/Checks/Software/CoreUpdatesCheck.php:25
+msgid "WordPress version"
+msgstr "WordPress-versie"
+
+#: src/Checks/Software/CoreUpdatesCheck.php:37
+msgid ""
+"Each WordPress release fixes security problems that are then made public. "
+"Sites that stay behind are the easiest targets."
+msgstr ""
+"Elke WordPress release lost beveiligingsproblemen op die vervolgens openbaar"
+" worden gemaakt. Sites die achterblijven zijn de makkelijkste doelwitten."
+
+#: src/Checks/Software/CoreUpdatesCheck.php:38
+#: src/Checks/Software/ExtensionUpdatesCheck.php:36
+msgid "Open Updates"
+msgstr "Updates openen"
+
+#. translators: %s: version
+#: src/Checks/Software/CoreUpdatesCheck.php:45
+#, php-format
+msgid ""
+"WordPress %s. WordPress has not checked for updates recently, so we cannot "
+"tell whether a newer version exists."
+msgstr ""
+"WordPress %s. WordPress heeft onlangs niet gecontroleerd op updates, dus we "
+"kunnen niet zeggen of er een nieuwere versie bestaat."
+
+#: src/Checks/Software/CoreUpdatesCheck.php:49
+#: src/Checks/Software/ExtensionUpdatesCheck.php:45
+msgid "Open Dashboard > Updates and click \"Check again\"."
+msgstr "Open Dashboard > Updates en klik op \"Opnieuw controleren.\""
+
+#. translators: 1: installed version, 2: available version
+#: src/Checks/Software/CoreUpdatesCheck.php:61
+#, php-format
+msgid "WordPress %1$s is installed; %2$s is available."
+msgstr "WordPress %1$s is geïnstalleerd; %2$s is beschikbaar."
+
+#: src/Checks/Software/CoreUpdatesCheck.php:66
+msgid ""
+"Take a backup, then update from Dashboard > Updates. Minor updates (the "
+"third number) are security fixes and rarely break anything."
+msgstr ""
+"Neem een back-up en update vervolgens van Dashboard > Updates. Kleine "
+"updates (het derde nummer) zijn beveiligingsfixes en breken zelden iets."
+
+#. translators: %s: version
+#: src/Checks/Software/CoreUpdatesCheck.php:78
+#, php-format
+msgid "WordPress %s is the latest version."
+msgstr "WordPress %s is de nieuwste versie."
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:25
+msgid "Plugin and theme updates"
+msgstr "Plugin en thema updates"
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:35
+msgid ""
+"Most hacked WordPress sites are broken into through a plugin with a known, "
+"already-fixed hole. Updates are how the fix reaches you."
+msgstr ""
+"De meeste gehackte WordPress-sites worden door een plugin met een bekend, al"
+" vast gat inbroken. Updates zijn hoe de fix u bereikt."
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:43
+msgid "WordPress has not checked for plugin and theme updates recently."
+msgstr ""
+"WordPress heeft niet gecontroleerd op plugin en thema-updates onlangs."
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:63
+#: src/Checks/Software/InactiveCodeCheck.php:47
+msgid "Plugin"
+msgstr "Plugin"
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:74
+#: src/Checks/Software/InactiveCodeCheck.php:72
+msgid "Theme"
+msgstr "Thema"
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:80
+msgid "All plugins and themes are up to date."
+msgstr "Alle plugins en thema's zijn up-to-date."
+
+#. translators: %d: number of updates
+#: src/Checks/Software/ExtensionUpdatesCheck.php:86
+#, php-format
+msgid "%d plugin or theme update is waiting."
+msgid_plural "%d plugin and theme updates are waiting."
+msgstr[0] "%d plugin of thema-update wacht."
+msgstr[1] "%d plugin en thema-updates wachten."
+
+#: src/Checks/Software/ExtensionUpdatesCheck.php:90
+msgid ""
+"Take a backup, then update from Dashboard > Updates. Consider switching on "
+"auto-updates (Plugins screen, \"Enable auto-updates\") for plugins you "
+"trust."
+msgstr ""
+"Neem een back-up en update vervolgens van Dashboard > Updates. Overweeg het "
+"inschakelen van auto-updates (Plugins scherm, \"Enable auto-updates\") voor "
+"plugins die u vertrouwt."
+
+#: src/Checks/Software/InactiveCodeCheck.php:25
+msgid "Inactive plugins and themes"
+msgstr "Inactieve plugins en thema's"
+
+#: src/Checks/Software/InactiveCodeCheck.php:38
+msgid ""
+"Deactivated plugins and themes are still on the server, and their files can "
+"often be reached directly. They also stop getting attention, so they fall "
+"behind on updates."
+msgstr ""
+"Uitgeschakelde plugins en thema's zijn nog steeds op de server, en hun "
+"bestanden kunnen vaak direct worden bereikt. Ze stoppen ook met het krijgen "
+"van aandacht, dus ze vallen achter op updates."
+
+#: src/Checks/Software/InactiveCodeCheck.php:77
+msgid "No unused plugins or themes are lying around."
+msgstr "Er zijn geen ongebruikte plugins of thema's die rondslingeren."
+
+#. translators: %d: number of items
+#: src/Checks/Software/InactiveCodeCheck.php:83
+#, php-format
+msgid "%d inactive plugin or theme is still installed."
+msgid_plural "%d inactive plugins and themes are still installed."
+msgstr[0] "%d inactieve plugin of thema is nog steeds geïnstalleerd."
+msgstr[1] "%d inactieve plugins en thema's zijn nog steeds geïnstalleerd."
+
+#: src/Checks/Software/InactiveCodeCheck.php:87
+msgid ""
+"Delete anything you are not going to use again (Plugins > Inactive, and "
+"Appearance > Themes). Keeping one default theme such as Twenty Twenty-Five "
+"as a fallback is fine."
+msgstr ""
+"Verwijder alles wat u niet meer gaat gebruiken (Plugins > Inactief, en "
+"Uiterlijk > Thema's). Het houden van een standaard thema zoals Twintig "
+"Twintig als een terugval is prima."
+
+#: src/Checks/Software/InactiveCodeCheck.php:89
+msgid "Inactive plugins"
+msgstr "Inactieve plugins"
+
+#: src/Checks/Software/PhpVersionCheck.php:26
+msgid "PHP version"
+msgstr "PHP-versie"
+
+#: src/Checks/Software/PhpVersionCheck.php:38
+msgid ""
+"PHP is the language WordPress runs on. Once a PHP version reaches end of "
+"life, newly found security holes in it are never fixed."
+msgstr ""
+"PHP is de taal waar WordPress op draait. Zodra een PHP versie het einde van "
+"het leven bereikt, nieuw gevonden beveiligingsgaten in het zijn nooit "
+"opgelost."
+
+#: src/Checks/Software/PhpVersionCheck.php:39
+msgid ""
+"Ask your host to move the site to a supported PHP version (8.3 or newer is a"
+" good target). Most hosts have a PHP switch in their control panel. Take a "
+"backup first."
+msgstr ""
+"Vraag uw host om de site te verplaatsen naar een ondersteunde PHP versie "
+"(8.3 of nieuwer is een goed doel). De meeste hosts hebben een PHP schakelaar"
+" in hun bedieningspaneel. Neem eerst een backup."
+
+#. translators: %s: PHP version
+#: src/Checks/Software/PhpVersionCheck.php:46
+#, php-format
+msgid "PHP %s no longer gets security fixes."
+msgstr "PHP %s krijgt geen beveiligingsfixes meer."
+
+#. translators: %s: PHP version
+#: src/Checks/Software/PhpVersionCheck.php:56
+#, php-format
+msgid "PHP %s only gets security fixes now and will reach end of life soon."
+msgstr ""
+"PHP %s krijgt nu alleen beveiligingsfixes en zal het einde van het leven "
+"binnenkort bereiken."
+
+#. translators: %s: PHP version
+#: src/Checks/Software/PhpVersionCheck.php:65
+#, php-format
+msgid "PHP %s is fully supported."
+msgstr "PHP %s wordt volledig ondersteund."
+
+#: src/Plugin.php:88 src/Plugin.php:107 src/Plugin.php:108
+msgid "Security Audit"
+msgstr "Veiligheidscontrole"
+
+#: src/Plugin.php:93
+msgid ""
+"Finds exposed backups and config files, risky settings and abandoned "
+"plugins, with plain-English fixes."
+msgstr ""
+"Vindt blootgelegde back-ups en configuratiebestanden, riskante instellingen "
+"en verlaten plugins, met gewone Engels fixes."
+
+#: src/Plugin.php:95
+msgid ""
+"An audit, not a firewall: runs only when you ask and never changes your "
+"site."
+msgstr ""
+"Een audit, geen firewall: draait alleen als je het vraagt en je site nooit "
+"verandert."
+
+#: src/Plugin.php:97
+msgid ""
+"Want these weak spots closed for you? iWorks Ireland can fix them and keep "
+"them fixed on a yearly plan →"
+msgstr ""
+"Wil je deze zwakke plekken dicht voor je? iWorks Ireland kan ze repareren en"
+" vast te houden op een jaarlijks plan →"
+
+#. translators: 1: current check number, 2: total checks
+#: src/Plugin.php:147 vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: assets/js/admin.js:84 vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "{current} van {total} wordt gecontroleerd..."
+
+#: src/Plugin.php:148
+msgid "This check could not run. Try again."
+msgstr "Deze controle kon niet worden uitgevoerd. Probeer het nog eens."
+
+#: src/Support/Bytes.php:56
+msgid "unlimited"
+msgstr "onbeperkt"
+
+#: src/Support/ReportBuilder.php:29
+msgid "Cokama Security Audit report"
+msgstr "Cokama Security Audit-rapport"
+
+#: src/Support/ReportBuilder.php:57
+msgid "Affected items"
+msgstr "Betrokken items"
+
+#: src/Support/ReportBuilder.php:61
+msgid ""
+"Generated by Cokama Security Audit. It contains no passwords, keys or salts."
+msgstr ""
+"Gegenereerd door Cokama Security Audit. Het bevat geen wachtwoorden, "
+"sleutels of zouten."
+
+#: src/Support/ReportBuilder.php:62
+msgid "Need a hand fixing these? https://cokama.com/contact-us"
+msgstr "Heb je hulp nodig om deze te repareren? https://cokama.com/contact-us"
+
+#: src/Support/ResultsCache.php:187
+msgid "Not audited yet."
+msgstr "Nog niet gecontroleerd."
+
+#. translators: %s: human time difference
+#: src/Support/ResultsCache.php:191
+#, php-format
+msgid "Last audited %s ago"
+msgstr "Laatst gecontroleerde %s ago"
+
+#: src/Support/Settings.php:76
+msgid "Sorry, you are not allowed to change these settings."
+msgstr "Sorry, u mag deze instellingen niet wijzigen."
+
+#. translators: 1: critical count, 2: recommended count, 3: good count
+#: src/Support/WeeklyEmail.php:87
+#, php-format
+msgid "Weekly security audit: %1$d critical, %2$d recommended, %3$d good."
+msgstr ""
+"Wekelijkse beveiligingsaudit: %1$d kritisch, %2$d aanbevolen, %3$d goed."
+
+#: src/Support/WeeklyEmail.php:97
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Kritiek"
+
+#: src/Support/WeeklyEmail.php:97
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Aanbevolen"
+
+#: src/Support/WeeklyEmail.php:103
+msgid "Nothing needs your attention this week."
+msgstr "Niets heeft je aandacht nodig deze week."
+
+#. translators: %s: admin URL
+#: src/Support/WeeklyEmail.php:108
+#, php-format
+msgid "Full details and fixes: %s"
+msgstr "Volledige details en correcties: %s"
+
+#: src/Support/WeeklyEmail.php:112
+msgid ""
+"You get this email because the weekly audit is switched on in Cokama Tools >"
+" Security Audit > Settings."
+msgstr ""
+"U krijgt deze e-mail omdat de wekelijkse audit is ingeschakeld in Cokama "
+"Tools > Security Audit > Instellingen."
+
+#: src/Support/WeeklyEmail.php:113
+msgid ""
+"Need a hand fixing these? iWorks Ireland builds and looks after WordPress "
+"sites: https://cokama.com/contact-us"
+msgstr ""
+"Heb je hulp nodig om deze te repareren? iWorks Ireland bouwt en verzorgt "
+"WordPress sites: https://cokama.com/contact-us"
+
+#. translators: %s: site name
+#: src/Support/WeeklyEmail.php:118
+#, php-format
+msgid "[%s] Weekly security audit: all clear"
+msgstr "[%s] Wekelijkse beveiligingsaudit: alles veilig"
+
+#. translators: 1: site name, 2: number of issues
+#: src/Support/WeeklyEmail.php:123
+#, php-format
+msgid "[%1$s] Weekly security audit: %2$d to look at"
+msgstr "[%1$s] Wekelijkse beveiligingsaudit: %2$d om naar te kijken"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Site"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Datum"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Overzicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Openen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Meer gratis Cokama plugins van iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Meer gratis Cokama plugins van iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Beoordeel deze plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Goed"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Waarom het belangrijk is"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "Hoe u het oplost"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Rapport kopiëren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Rapport downloaden"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Controles uitvoeren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "Bezig…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Hervatten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Starten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Klaar"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "Controle mislukt: {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Er zijn nog geen Cokama Tools-plugins actief."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Versie {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Map kon niet gelezen worden"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr "Lijkt op een back-up map die misschien niet bij de productie hoort."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "Cache directory die meestal kan worden herbouwd."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"Versiecontrolemetadata die niet naar productie mogen worden verzonden."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr "Node.js afhankelijkheden map, meestal niet nodig bij de productie."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr "Logbestand dat groot kan groeien en gevoelige gegevens kan bevatten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr "Archiefbestand dat over kan blijven van een migratie of back-up."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Grote SQL dump die niet in de web root mag leven."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Voortgang"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Controleresultaten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Gezondheidsoverzicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Geïnstalleerde Cokama Tools-plugins"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Scan wordt gestart…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Scannen…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Scan voltooid"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Opnieuw scannen"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scan voltooid, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "en {count} meer"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Ongeldige nonce."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Geen rapportgegevens."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Cokama Tools-stijlen konden niet geladen worden; installeer de plugin "
+"opnieuw"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Voer uw eerste gezondheidscontrole"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Het duurt ongeveer 10 seconden en verandert niets op uw site."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Geslaagde controles ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Kritiek ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Aanbevolen ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Info ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Alles"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr "Een vorige scan werd onderbroken. Hervat waar het gebleven is?"
+
+#: assets/js/admin.js:92 assets/js/admin.js:95
+msgid "This check could not run."
+msgstr "Deze controle kon niet worden uitgevoerd."
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "Verzoek mislukt"
